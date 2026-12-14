@@ -1,7 +1,7 @@
 {
   "years": {
-    "min": 1990,
-    "max": 2005
+    "min": 1991,
+    "max": 2004
   },
   "styles": [
     "Techno",
@@ -18,19 +18,27 @@
     "Industrial"
   ],
   "scarcity": {
-    "max_have": 300,
-    "min_want_have_ratio": 3.0,
-    "min_want": 25
+    "max_have": 220,
+    "min_want_have_ratio": 1.6,
+    "min_want": 10
   },
   "market": {
-    "require_for_sale": true
+    "require_for_sale": true,
+    "ideal_max_price": 28,
+    "hard_max_price": 45
+  },
+  "discovery": {
+    "seed_label_share": 0.30,
+    "open_catalog_share": 0.70,
+    "exclude_seed_labels": true
   },
   "weights": {
-    "style_match": 0.40,
-    "ratio_score": 0.35,
-    "era_match": 0.25
+    "style_match": 0.35,
+    "ratio_score": 0.25,
+    "price_score": 0.25,
+    "era_match": 0.15
   },
-  "min_alert_score": 0.65,
+  "min_alert_score": 0.62,
   "max_alerts_per_run": 5,
   "seed_release_ids": [
     148465, 173725, 52048, 1229296, 730708, 769461,
