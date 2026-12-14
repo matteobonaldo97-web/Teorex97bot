@@ -1,47 +1,60 @@
 {
   "years": {
-    "min": 1991,
-    "max": 2004
+    "min": 1989,
+    "max": 2008
   },
   "styles": [
     "Techno",
     "Trance",
     "Progressive Trance",
+    "Goa Trance",
     "Acid",
     "Breakbeat",
     "Breaks",
+    "Jungle",
     "Tribal",
     "Progressive House",
+    "Tech House",
     "Experimental",
     "Ambient",
     "Electro",
     "Industrial"
   ],
   "scarcity": {
-    "max_have": 220,
-    "min_want_have_ratio": 1.6,
-    "min_want": 10
+    "max_have": 400,
+    "min_want_have_ratio": 1.2,
+    "min_want": 5
   },
   "market": {
-    "require_for_sale": true,
-    "ideal_max_price": 28,
-    "hard_max_price": 45
+    "require_for_sale": false,
+    "ideal_max_price": 25,
+    "hard_max_price": null
+  },
+  "format_preference": {
+    "vinyl_search_share": 0.80,
+    "vinyl_score": 1.0,
+    "non_vinyl_score": 0.55
   },
   "discovery": {
-    "seed_label_share": 0.30,
-    "open_catalog_share": 0.70,
-    "exclude_seed_labels": true
+    "seed_label_share": 0.25,
+    "open_catalog_share": 0.75,
+    "exclude_seed_labels": false
   },
   "weights": {
-    "style_match": 0.35,
-    "ratio_score": 0.25,
-    "price_score": 0.25,
-    "era_match": 0.15
+    "style_match": 0.30,
+    "ratio_score": 0.30,
+    "price_score": 0.15,
+    "era_match": 0.10,
+    "format_match": 0.15
   },
-  "min_alert_score": 0.62,
-  "max_alerts_per_run": 5,
+  "min_alert_score": 0.58,
+  "max_alerts_per_run": 6,
   "seed_release_ids": [
     148465, 173725, 52048, 1229296, 730708, 769461,
-    452995, 282395, 1959305, 1210610, 19148953, 129963, 6632671
+    452995, 282395, 1959305, 1210610, 19148953, 129963,
+    6632671, 13738496, 3965992
+  ],
+  "seed_master_ids": [
+    62460
   ]
 }
