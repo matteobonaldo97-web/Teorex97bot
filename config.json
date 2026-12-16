@@ -21,34 +21,49 @@
     "Industrial"
   ],
   "scarcity": {
-    "max_have": 400,
-    "min_want_have_ratio": 1.2,
+    "max_have": 450,
+    "min_want_have_ratio": 1.15,
     "min_want": 5
   },
   "market": {
     "require_for_sale": false,
-    "ideal_max_price": 25,
-    "hard_max_price": null
+    "ideal_max_price": 20,
+    "hard_max_price": 30
   },
   "format_preference": {
-    "vinyl_search_share": 0.80,
+    "vinyl_search_share": 0.85,
     "vinyl_score": 1.0,
     "non_vinyl_score": 0.55
   },
+  "hybrid_preference": {
+    "prefer_multi_style": true,
+    "min_styles_for_bonus": 2,
+    "combo_search_queries": 4
+  },
   "discovery": {
-    "seed_label_share": 0.25,
-    "open_catalog_share": 0.75,
-    "exclude_seed_labels": false
+    "wantlist_artist_queries": 2,
+    "wantlist_label_queries": 2,
+    "targeted_style_queries": 6,
+    "seed_label_queries": 2,
+    "max_candidates_per_run": 70
+  },
+  "wantlist": {
+    "enabled": true,
+    "username": "",
+    "max_items": 300,
+    "skip_already_wanted": true
   },
   "weights": {
-    "style_match": 0.30,
-    "ratio_score": 0.30,
-    "price_score": 0.15,
-    "era_match": 0.10,
-    "format_match": 0.15
+    "style_match": 0.20,
+    "hybrid_match": 0.16,
+    "ratio_score": 0.22,
+    "taste_match": 0.17,
+    "price_score": 0.12,
+    "era_match": 0.06,
+    "format_match": 0.07
   },
-  "min_alert_score": 0.58,
-  "max_alerts_per_run": 6,
+  "min_alert_score": 0.48,
+  "max_alerts_per_run": 5,
   "seed_release_ids": [
     148465, 173725, 52048, 1229296, 730708, 769461,
     452995, 282395, 1959305, 1210610, 19148953, 129963,
