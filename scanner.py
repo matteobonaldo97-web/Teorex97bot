@@ -14,8 +14,11 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 BASE_URL = "https://api.discogs.com"
 HEADERS = {
     "Authorization": f"Discogs token={DISCOGS_TOKEN}",
-    "User-Agent": "PersonalDiggingRadar/2.1 +https://github.com",
+    "User-Agent": "PersonalDiggingRadar/3.0 +https://github.com",
 }
+
+HISTORY_FILE = "radar_history.json"
+SEEN_FILE = "seen_ids.json"
 
 POSITIVE_KEYWORDS = [
     "hidden gem",
@@ -29,7 +32,6 @@ POSITIVE_KEYWORDS = [
     "raw",
     "underground",
     "underrated",
-    "anthem",
 ]
 
 
@@ -38,8 +40,7 @@ def discogs_get(path: str, params: dict | None = None, pause: float = 1.05):
     for attempt in range(3):
         resp = requests.get(url, headers=HEADERS, params=params, timeout=25)
         if resp.status_code == 429:
-            wait = 15 * (attempt + 1)
-            time.sleep(wait)
+            time.sleep(15 * (attempt + 1))
             continue
         resp.raise_for_status()
         time.sleep(pause)
@@ -89,32 +90,18 @@ def resolve_discogs_username(configured_username: str) -> str:
         return ""
 
 
-def fetch_wantlist_profile(cfg: dict) -> dict:
+def fetch_wantlist_ids_and_masters(cfg: dict) -> tuple[set[int], set[int]]:
     wl_cfg = cfg.get("wantlist", {})
-    empty_profile = {
-        "wanted_release_ids": set(),
-        "wanted_master_ids": set(),
-        "wanted_keys": set(),
-        "styles": {},
-        "labels": {},
-        "label_ids": {},
-        "artists": {},
-    }
     if not wl_cfg.get("enabled", True):
-        return empty_profile
+        return set(), set()
 
     username = resolve_discogs_username(wl_cfg.get("username", ""))
     if not username:
-        return empty_profile
+        return set(), set()
 
-    max_items = int(wl_cfg.get("max_items", 300))
+    max_items = int(wl_cfg.get("max_items", 400))
     wanted_rids: set[int] = set()
     wanted_mids: set[int] = set()
-    wanted_keys: set[str] = set()
-    styles_count: dict[str, int] = {}
-    labels_count: dict[str, int] = {}
-    label_ids: dict[str, str] = {}
-    artists_count: dict[str, int] = {}
 
     page = 1
     fetched = 0
@@ -137,48 +124,17 @@ def fetch_wantlist_profile(cfg: dict) -> dict:
             rid = item.get("id")
             if rid:
                 wanted_rids.add(int(rid))
-
             basic = item.get("basic_information") or {}
             mid = basic.get("master_id")
             if mid:
                 wanted_mids.add(int(mid))
-
-            art_names = [a.get("name", "") for a in (basic.get("artists") or []) if a.get("name")]
-            key = normalize_release_key(basic.get("title", ""), art_names)
-            if key != "::":
-                wanted_keys.add(key)
-
-            for st in (basic.get("styles") or []) + (basic.get("genres") or []):
-                if st:
-                    styles_count[st] = styles_count.get(st, 0) + 1
-
-            for lbl in basic.get("labels") or []:
-                lname = lbl.get("name")
-                lid = lbl.get("id")
-                if lname:
-                    labels_count[lname] = labels_count.get(lname, 0) + 1
-                if lid and lname:
-                    label_ids[str(lid)] = lname
-
-            for art in basic.get("artists") or []:
-                aname = art.get("name")
-                if aname and aname.lower() not in {"various", "unknown artist"}:
-                    artists_count[aname] = artists_count.get(aname, 0) + 1
 
         pagination = data.get("pagination") or {}
         if page >= int(pagination.get("pages", 1) or 1):
             break
         page += 1
 
-    return {
-        "wanted_release_ids": wanted_rids,
-        "wanted_master_ids": wanted_mids,
-        "wanted_keys": wanted_keys,
-        "styles": styles_count,
-        "labels": labels_count,
-        "label_ids": label_ids,
-        "artists": artists_count,
-    }
+    return wanted_rids, wanted_mids
 
 
 def resolve_seed_release_ids(seed_ids: list[int], master_ids: list[int]) -> list[int]:
@@ -194,10 +150,10 @@ def resolve_seed_release_ids(seed_ids: list[int], master_ids: list[int]) -> list
     return list(dict.fromkeys(resolved))
 
 
-def build_seed_profile(seed_ids: list[int], target_styles: set[str]) -> dict:
-    labels = {}
-    artists = {}
-    style_counts = {}
+def build_seed_profile(seed_ids: list[int]) -> dict:
+    labels: dict[str, str] = {}
+    artists: dict[str, str] = {}
+    style_counts: dict[str, int] = {}
 
     for rid in seed_ids[:20]:
         try:
@@ -217,8 +173,8 @@ def build_seed_profile(seed_ids: list[int], target_styles: set[str]) -> dict:
             if aid and aname and aname.lower() not in {"various", "unknown artist"}:
                 artists[str(aid)] = aname
 
-        for st in data.get("styles", []) + data.get("genres", []):
-            if st in target_styles:
+        for st in (data.get("styles") or []) + (data.get("genres") or []):
+            if st and st != "Electronic":
                 style_counts[st] = style_counts.get(st, 0) + 1
 
     return {
@@ -228,33 +184,87 @@ def build_seed_profile(seed_ids: list[int], target_styles: set[str]) -> dict:
     }
 
 
+def build_proposal_feedback(history: dict, wanted_rids: set[int], wanted_mids: set[int]) -> dict:
+    """Impara SOLO dai dischi proposti dal bot che sono (o non sono) finiti in Wantlist."""
+    proposals = history.get("proposals") or {}
+    pos_styles: dict[str, int] = {}
+    neg_styles: dict[str, int] = {}
+    pos_labels: dict[str, int] = {}
+    neg_labels: dict[str, int] = {}
+    pos_label_ids: dict[str, str] = {}
+    pos_artists: dict[str, int] = {}
+    neg_artists: dict[str, int] = {}
+
+    liked_count = 0
+    ignored_count = 0
+
+    for rid_str, entry in proposals.items():
+        try:
+            rid = int(rid_str)
+        except ValueError:
+            continue
+        mid = entry.get("master_id")
+        is_liked = (rid in wanted_rids) or (mid is not None and int(mid) in wanted_mids)
+
+        styles = entry.get("styles") or []
+        labels = entry.get("labels") or []
+        label_ids = entry.get("label_ids") or {}
+        artists = entry.get("artists") or []
+
+        if is_liked:
+            liked_count += 1
+            for s in styles:
+                pos_styles[s] = pos_styles.get(s, 0) + 1
+            for l in labels:
+                pos_labels[l] = pos_labels.get(l, 0) + 1
+            for lid, lname in label_ids.items():
+                pos_label_ids[str(lid)] = lname
+            for a in artists:
+                pos_artists[a] = pos_artists.get(a, 0) + 1
+        else:
+            ignored_count += 1
+            for s in styles:
+                neg_styles[s] = neg_styles.get(s, 0) + 1
+            for l in labels:
+                neg_labels[l] = neg_labels.get(l, 0) + 1
+            for a in artists:
+                neg_artists[a] = neg_artists.get(a, 0) + 1
+
+    return {
+        "liked_count": liked_count,
+        "ignored_count": ignored_count,
+        "pos_styles": pos_styles,
+        "neg_styles": neg_styles,
+        "pos_labels": pos_labels,
+        "neg_labels": neg_labels,
+        "pos_label_ids": pos_label_ids,
+        "pos_artists": pos_artists,
+        "neg_artists": neg_artists,
+    }
+
+
 def is_best_deal(lowest_price, cfg: dict) -> bool:
     if not isinstance(lowest_price, (int, float)):
         return False
     price = float(lowest_price)
-    ideal_max = float(cfg.get("market", {}).get("ideal_max_price", 22.0) or 22.0)
+    ideal_max = float(cfg.get("market", {}).get("ideal_max_price", 20.0) or 20.0)
     discount_ratio = float(cfg.get("market", {}).get("best_deal_discount_ratio", 0.30))
-    reference_price = ideal_max * 1.35
-    return price <= reference_price * (1.0 - discount_ratio)
+    return price <= (ideal_max * 1.35) * (1.0 - discount_ratio)
 
 
 def compute_price_score(lowest_price, cfg: dict) -> float:
     market = cfg.get("market", {})
-    ideal_max = float(market.get("ideal_max_price", 22.0) or 22.0)
+    ideal_max = float(market.get("ideal_max_price", 20.0) or 20.0)
     hard_max = float(market.get("hard_max_price", 35.0) or 35.0)
-
     if not isinstance(lowest_price, (int, float)):
         return 0.0
-
     price = float(lowest_price)
     if price > hard_max:
         return 0.0
     if price <= ideal_max:
         base = 1.0
     else:
-        span = max(hard_max - ideal_max, 1.0)
-        base = max(0.0, 1.0 - ((price - ideal_max) / span))
-
+        base = max(0.0, 1.0 - ((price - ideal_max) / max(hard_max - ideal_max, 1.0)))
     if is_best_deal(lowest_price, cfg):
         base = min(1.0, base + 0.15)
     return round(base, 3)
@@ -263,22 +273,20 @@ def compute_price_score(lowest_price, cfg: dict) -> float:
 def compute_format_score(release_detail: dict, cfg: dict) -> float:
     fmt_pref = cfg.get("format_preference", {})
     vinyl_score = float(fmt_pref.get("vinyl_score", 1.0))
-    non_vinyl_score = float(fmt_pref.get("non_vinyl_score", 0.55))
+    non_vinyl_score = float(fmt_pref.get("non_vinyl_score", 0.50))
     formats = release_detail.get("formats") or []
-    format_names = {str(f.get("name", "")).lower() for f in formats}
-    return vinyl_score if "vinyl" in format_names else non_vinyl_score
+    names = {str(f.get("name", "")).lower() for f in formats}
+    return vinyl_score if "vinyl" in names else non_vinyl_score
 
 
 def compute_hybrid_score(release_detail: dict, cfg: dict) -> float:
     hy_cfg = cfg.get("hybrid_preference", {})
     if not hy_cfg.get("prefer_multi_style", True):
         return 0.5
-
     min_st = int(hy_cfg.get("min_styles_for_bonus", 2))
     styles_only = [s for s in (release_detail.get("styles") or []) if s]
     genres_only = [g for g in (release_detail.get("genres") or []) if g and g != "Electronic"]
     total_tags = len(set(styles_only + genres_only))
-
     if total_tags >= min_st + 1:
         return 1.0
     if total_tags >= min_st:
@@ -289,59 +297,68 @@ def compute_hybrid_score(release_detail: dict, cfg: dict) -> float:
 
 
 def extract_text_signals(release_detail: dict) -> tuple[float, list[str]]:
-    parts = [
-        str(release_detail.get("title") or ""),
-        str(release_detail.get("notes") or ""),
-    ]
+    parts = [str(release_detail.get("title") or ""), str(release_detail.get("notes") or "")]
     for tr in (release_detail.get("tracklist") or [])[:12]:
         if tr.get("title"):
             parts.append(str(tr.get("title")))
     corpus = " ".join(parts).lower()
-
-    hits: list[str] = []
-    for kw in POSITIVE_KEYWORDS:
-        if re.search(r"\b" + re.escape(kw) + r"\b", corpus):
-            hits.append(kw)
-
+    hits = [kw for kw in POSITIVE_KEYWORDS if re.search(r"\b" + re.escape(kw) + r"\b", corpus)]
     if not hits:
         return 0.35, []
     return min(1.0, round(0.45 + 0.18 * len(hits), 3)), hits[:3]
 
 
-def compute_taste_score(release_detail: dict, wl_profile: dict, seed_profile: dict) -> float:
+def compute_taste_score(release_detail: dict, seed_profile: dict, feedback: dict) -> float:
     seed_styles = seed_profile.get("style_counts") or {}
-    wl_styles = wl_profile.get("styles") or {}
     seed_labels = set((seed_profile.get("labels") or {}).values())
     seed_artists = set((seed_profile.get("artists") or {}).values())
-    wl_labels = set((wl_profile.get("labels") or {}).keys())
-    wl_artists = set((wl_profile.get("artists") or {}).keys())
-
-    combined_styles = dict(seed_styles)
-    for k, v in wl_styles.items():
-        combined_styles[k] = combined_styles.get(k, 0) + min(v, 3)
 
     rel_styles = (release_detail.get("styles") or []) + (release_detail.get("genres") or [])
     rel_labels = [l.get("name", "") for l in (release_detail.get("labels") or []) if l.get("name")]
     rel_artists = [a.get("name", "") for a in (release_detail.get("artists") or []) if a.get("name")]
 
-    points = 0.0
-    if combined_styles and rel_styles:
-        max_st = max(combined_styles.values())
-        st_hits = sum(combined_styles.get(s, 0) for s in rel_styles)
-        if st_hits > 0:
-            points += min(0.45, (st_hits / max(max_st * 1.8, 1.0)) * 0.30 + 0.15)
+    score = 0.45
 
-    # Premia label e artisti sconosciuti rispetto ai seed e alla wantlist
-    if rel_labels and not (set(rel_labels) & (seed_labels | wl_labels)):
-        points += 0.25
-    if rel_artists and not (set(rel_artists) & (seed_artists | wl_artists)):
-        points += 0.25
+    # Affinità con gli stili delle reference iniziali
+    if seed_styles and rel_styles:
+        max_s = max(seed_styles.values())
+        hits = sum(seed_styles.get(s, 0) for s in rel_styles)
+        if hits > 0:
+            score += min(0.25, (hits / max(max_s * 1.5, 1.0)) * 0.25)
 
-    return min(1.0, round(points, 3))
+    # Rinforzo da proposte del bot salvate in Wantlist
+    pos_s = feedback.get("pos_styles") or {}
+    pos_l = feedback.get("pos_labels") or {}
+    pos_a = feedback.get("pos_artists") or {}
+    if any(s in pos_s for s in rel_styles):
+        score += 0.20
+    if any(l in pos_l for l in rel_labels):
+        score += 0.15
+    if any(a in pos_a for a in rel_artists):
+        score += 0.15
+
+    # Penalità lieve se stile/label/artista sono stati ripetutamente ignorati tra le proposte del bot
+    neg_s = feedback.get("neg_styles") or {}
+    neg_l = feedback.get("neg_labels") or {}
+    if feedback.get("ignored_count", 0) >= 15:
+        for s in rel_styles:
+            if neg_s.get(s, 0) >= 10 and s not in pos_s and s not in seed_styles:
+                score -= 0.12
+        for l in rel_labels:
+            if neg_l.get(l, 0) >= 5 and l not in pos_l and l not in seed_labels:
+                score -= 0.10
+
+    # Leggero bonus per label/artisti nuovi non ancora visti nei seed
+    if rel_labels and not (set(rel_labels) & seed_labels) and not (set(rel_labels) & set(pos_l.keys())):
+        score += 0.05
+    if rel_artists and not (set(rel_artists) & seed_artists) and not (set(rel_artists) & set(pos_a.keys())):
+        score += 0.05
+
+    return max(0.0, min(1.0, round(score, 3)))
 
 
 def compute_score(
-    release_detail: dict, cfg: dict, profile: dict, wl_profile: dict
+    release_detail: dict, cfg: dict, seed_profile: dict, feedback: dict, active_styles: set[str]
 ) -> tuple[float, float, int, int, list[str]]:
     community = release_detail.get("community", {})
     have = int(community.get("have", 0) or 0)
@@ -349,73 +366,62 @@ def compute_score(
     year = int(release_detail.get("year", 0) or 0)
     styles = set((release_detail.get("styles") or []) + (release_detail.get("genres") or []))
     lowest_price = release_detail.get("lowest_price")
-    num_for_sale = int(release_detail.get("num_for_sale", 0) or 0)
 
-    target_styles = set(cfg.get("styles", []))
-    matched_styles = styles & target_styles
+    matched = styles & active_styles
+    base_style = min(1.0, len(matched) / 1.5) if active_styles else 0.5
+    style_score = min(1.0, base_style + (0.15 if len(matched) >= 2 else 0.0))
 
-    # 1. Occhio specifico sui tuoi stili, ma senza azzerare altri generi interessanti
-    base_style = min(1.0, len(matched_styles) / 1.5) if target_styles else 0.5
-    style_score = min(1.0, (0.35 if not matched_styles else base_style) + (0.15 if len(matched_styles) >= 2 else 0.0))
-
-    # 2. Ibridazione
     hybrid_score = compute_hybrid_score(release_detail, cfg)
 
-    # 3. Rarità estrema: surplus Want - Have (target +100 / +200) e ratio
     surplus = want - have
-    target_surplus = float(cfg.get("scarcity", {}).get("target_want_surplus", 200))
+    target_surplus = float(cfg.get("scarcity", {}).get("target_want_surplus", 100))
     ratio = (want / have) if have > 0 else float(want)
-    surplus_score = min(1.0, max(0.0, surplus / max(target_surplus, 1.0)))
-    ratio_score = min(1.0, 0.5 * surplus_score + 0.5 * min(1.0, ratio / 4.0))
-    if 0 < num_for_sale <= 2:
-        ratio_score = min(1.0, ratio_score + 0.12)
+    ratio_score = min(1.0, 0.5 * max(0.0, surplus / max(target_surplus, 1.0)) + 0.5 * min(1.0, ratio / 3.0))
 
-    # 4. Fascia anni
     y_min = int(cfg.get("years", {}).get("min", 1989))
     y_max = int(cfg.get("years", {}).get("max", 2008))
-    if y_min <= year <= y_max:
-        era_score = 1.0
-    elif year and (abs(year - y_min) <= 3 or abs(year - y_max) <= 3):
-        era_score = 0.5
-    else:
-        era_score = 0.2
+    era_score = 1.0 if y_min <= year <= y_max else (0.5 if year else 0.2)
 
     price_score = compute_price_score(lowest_price, cfg)
     format_score = compute_format_score(release_detail, cfg)
-    taste_score = compute_taste_score(release_detail, wl_profile, profile)
+    taste_score = compute_taste_score(release_detail, seed_profile, feedback)
     text_score, text_hits = extract_text_signals(release_detail)
 
     w = cfg.get("weights", {})
     total = (
-        float(w.get("style_match", 0.16)) * style_score
+        float(w.get("style_match", 0.22)) * style_score
         + float(w.get("hybrid_match", 0.14)) * hybrid_score
-        + float(w.get("ratio_score", 0.28)) * ratio_score
-        + float(w.get("taste_match", 0.12)) * taste_score
-        + float(w.get("price_score", 0.16)) * price_score
-        + float(w.get("text_signal", 0.06)) * text_score
-        + float(w.get("era_match", 0.04)) * era_score
+        + float(w.get("ratio_score", 0.14)) * ratio_score
+        + float(w.get("taste_match", 0.24)) * taste_score
+        + float(w.get("price_score", 0.14)) * price_score
+        + float(w.get("text_signal", 0.05)) * text_score
+        + float(w.get("era_match", 0.03)) * era_score
         + float(w.get("format_match", 0.04)) * format_score
     )
     return round(total, 3), round(ratio, 2), have, want, text_hits
 
 
-def passes_hard_filters(detail: dict, cfg: dict, wl_profile: dict, session_keys: set[str]) -> bool:
+def passes_hard_filters(
+    detail: dict,
+    cfg: dict,
+    wanted_rids: set[int],
+    wanted_mids: set[int],
+    seed_profile: dict,
+    session_keys: set[str],
+) -> bool:
     rid = detail.get("id")
     mid = detail.get("master_id")
     wl_cfg = cfg.get("wantlist", {})
     if wl_cfg.get("skip_already_wanted", True):
-        if rid and int(rid) in wl_profile.get("wanted_release_ids", set()):
+        if rid and int(rid) in wanted_rids:
             return False
-        if mid and int(mid) in wl_profile.get("wanted_master_ids", set()):
+        if mid and int(mid) in wanted_mids:
             return False
 
     art_names = [a.get("name", "") for a in (detail.get("artists") or []) if a.get("name")]
     key = normalize_release_key(detail.get("title", ""), art_names)
-    if key != "::":
-        if wl_cfg.get("skip_already_wanted", True) and key in wl_profile.get("wanted_keys", set()):
-            return False
-        if key in session_keys:
-            return False
+    if key != "::" and key in session_keys:
+        return False
 
     rel_styles = {str(s).strip().lower() for s in (detail.get("styles") or [])}
     excluded = {str(s).strip().lower() for s in (cfg.get("excluded_styles") or [])}
@@ -429,34 +435,39 @@ def passes_hard_filters(detail: dict, cfg: dict, wl_profile: dict, session_keys:
     num_for_sale = int(detail.get("num_for_sale", 0) or 0)
     lowest_price = detail.get("lowest_price")
 
+    seed_labels = set((seed_profile.get("labels") or {}).values())
+    seed_artists = set((seed_profile.get("artists") or {}).values())
+    rel_labels = {l.get("name", "") for l in (detail.get("labels") or []) if l.get("name")}
+    is_seed_match = bool((rel_labels & seed_labels) or (set(art_names) & seed_artists))
+
     scarcity = cfg.get("scarcity", {})
-    max_have = int(scarcity.get("max_have", 100))
-    min_want_above_have = int(scarcity.get("min_want_above_have", 100))
-    min_ratio = float(scarcity.get("min_want_have_ratio", 2.0))
-    ultra_rare_max_have = int(scarcity.get("ultra_rare_max_have", 35))
+    max_have = int(scarcity.get("max_have", 250))
+    min_surplus = int(scarcity.get("min_want_above_have", 0))
+    min_ratio = float(scarcity.get("min_want_have_ratio", 0.9))
+    ultra_rare_max_have = int(scarcity.get("ultra_rare_max_have", 40))
 
     y_min = int(cfg.get("years", {}).get("min", 1989))
     y_max = int(cfg.get("years", {}).get("max", 2008))
 
     if year and not (y_min - 2 <= year <= y_max + 2):
         return False
-    if have > max_have:
-        return False
-    if (want - have) < min_want_above_have:
-        return False
 
-    ratio = (want / have) if have > 0 else float(want)
-    if ratio < min_ratio:
-        return False
+    if not is_seed_match:
+        if have > max_have:
+            return False
+        if (want - have) < min_surplus:
+            return False
+        ratio = (want / have) if have > 0 else float(want)
+        if ratio < min_ratio:
+            return False
 
     qual = cfg.get("quality", {})
     min_rating_avg = float(qual.get("min_rating_avg", 4.0))
-    min_rating_count = int(qual.get("min_rating_count", 10))
+    min_rating_count = int(qual.get("min_rating_count", 12))
     rating_obj = community.get("rating") or {}
     rating_avg = rating_obj.get("average")
     rating_count = int(rating_obj.get("count") or 0)
-
-    is_ultra_rare = (have <= ultra_rare_max_have) and ((want - have) >= min_want_above_have)
+    is_ultra_rare = have <= ultra_rare_max_have
     if isinstance(rating_avg, (int, float)) and rating_avg > 0 and not is_ultra_rare:
         if rating_count >= min_rating_count and float(rating_avg) < min_rating_avg:
             return False
@@ -501,21 +512,14 @@ def format_alert(
 
     deal_badge = " · 💎 <b>BEST DEAL</b>" if is_best_deal(price, cfg) else ""
     price_str = f"da €{price:.2f} ({for_sale} in vendita){deal_badge}"
-
-    rating_obj = (detail.get("community") or {}).get("rating") or {}
-    r_avg = rating_obj.get("average")
-    r_cnt = int(rating_obj.get("count") or 0)
-    rating_str = f"⭐ {float(r_avg):.2f}/5 ({r_cnt} voti)" if isinstance(r_avg, (int, float)) and r_cnt > 0 else "⭐ n/d"
-
-    surplus = want - have
     signals_line = f"🔎 Segnali: <i>{html.escape(', '.join(text_hits))}</i>\n" if text_hits else ""
 
     return (
-        f"🔥 <b>MINA RARA</b> — Match <b>{int(score * 100)}%</b>\n"
+        f"🔥 <b>RADAR</b> — Match <b>{int(score * 100)}%</b>\n"
         f"💿 <b>{title}</b> ({year}) · <i>{fmt}</i>\n"
         f"🏷️ Label: {labels}\n"
         f"🎛️ Stili: {styles}\n"
-        f"📊 Have: {have} | Want: {want} (<b>+{surplus}</b>, Ratio: <b>{ratio}x</b>) · {rating_str}\n"
+        f"📊 Have: {have} | Want: {want} (Ratio: <b>{ratio}x</b>)\n"
         f"💶 Mercato: {price_str}\n"
         f"{signals_line}"
         f"🎧 <a href=\"{yt_url}\">Cerca su YouTube</a> | "
@@ -525,136 +529,128 @@ def format_alert(
 
 def main():
     cfg = load_json("config.json", {})
-    seen_raw = load_json("seen_ids.json", [])
-    seen = {int(x) for x in seen_raw if str(x).isdigit()}
+    seen = {int(x) for x in load_json(SEEN_FILE, []) if str(x).isdigit()}
+    history = load_json(HISTORY_FILE, {"proposals": {}})
+    proposals = history.setdefault("proposals", {})
+
+    wanted_rids, wanted_mids = fetch_wantlist_ids_and_masters(cfg)
+    feedback = build_proposal_feedback(history, wanted_rids, wanted_mids)
 
     raw_seed_ids = cfg.get("seed_release_ids", [])
     master_ids = cfg.get("seed_master_ids", [])
     seed_ids = resolve_seed_release_ids(raw_seed_ids, master_ids)
+    seed_profile = build_seed_profile(seed_ids)
 
-    target_styles = set(cfg.get("styles", []))
-    styles_list = list(cfg.get("styles", []))
-
-    wl_profile = fetch_wantlist_profile(cfg)
-    wanted_mids = wl_profile.get("wanted_master_ids", set())
-    profile = build_seed_profile(seed_ids, target_styles)
+    # Stili attivi: se config.styles è vuoto, usa SOLO gli stili dei seed + quelli salvati in wantlist tra le proposte del bot
+    configured_styles = [s for s in (cfg.get("styles") or []) if s]
+    seed_styles = list((seed_profile.get("style_counts") or {}).keys())
+    liked_styles = list((feedback.get("pos_styles") or {}).keys())
+    active_styles_list = list(dict.fromkeys(configured_styles or (seed_styles + liked_styles)))
+    active_styles = set(active_styles_list)
 
     discovery = cfg.get("discovery", {})
-    seed_artist_q = int(discovery.get("seed_artist_queries", 2))
-    seed_label_q = int(discovery.get("seed_label_queries", 2))
-    style_q = int(discovery.get("targeted_style_queries", 6))
-    wl_label_q = int(discovery.get("wantlist_label_queries", 2))
-    combo_q = int(cfg.get("hybrid_preference", {}).get("combo_search_queries", 5))
-    max_candidates = int(discovery.get("max_candidates_per_run", 70))
+    seed_artist_q = int(discovery.get("seed_artist_queries", 4))
+    seed_label_q = int(discovery.get("seed_label_queries", 4))
+    style_q = int(discovery.get("targeted_style_queries", 4))
+    liked_label_q = int(discovery.get("liked_label_queries", 2))
+    combo_q = int(cfg.get("hybrid_preference", {}).get("combo_search_queries", 4))
+    max_candidates = int(discovery.get("max_candidates_per_run", 65))
+    vinyl_search_share = float(cfg.get("format_preference", {}).get("vinyl_search_share", 0.88))
 
-    vinyl_search_share = float(cfg.get("format_preference", {}).get("vinyl_search_share", 0.85))
     y_min = int(cfg.get("years", {}).get("min", 1989))
     y_max = int(cfg.get("years", {}).get("max", 2008))
 
-    # Deduplica preventiva su ID, master_id e chiave artista+titolo già nella coda
     candidate_ids: list[int] = []
-    queued_keys: set[str] = set()
 
-    def add_search_results(results: list[dict]):
-        for item in results:
-            rid = item.get("id")
-            if not rid:
-                continue
-            rid_int = int(rid)
-            if rid_int in seen or rid_int in candidate_ids:
-                continue
-            mid = item.get("master_id")
-            if mid and int(mid) in wanted_mids:
-                continue
-            item_title = item.get("title", "")
-            key = normalize_release_key(item_title, [])
-            if key != "::" and key in queued_keys:
-                continue
-            candidate_ids.append(rid_int)
-            if key != "::":
-                queued_keys.add(key)
+    def add_ids(ids):
+        for x in ids:
+            if x and int(x) not in seen and int(x) not in candidate_ids:
+                candidate_ids.append(int(x))
 
-    # 1. Ricerche incrociate multi-genere
-    if len(styles_list) >= 2 and combo_q > 0:
+    # 1. Artisti delle reference iniziali
+    seed_artist_ids = list((seed_profile.get("artists") or {}).keys())
+    random.shuffle(seed_artist_ids)
+    for aid in seed_artist_ids[:seed_artist_q]:
+        try:
+            res = discogs_get(f"/artists/{aid}/releases", params={"per_page": 20, "page": 1})
+            add_ids([
+                (item.get("main_release") or item.get("id"))
+                for item in res.get("releases", [])
+                if (int(item.get("year") or 0) == 0 or y_min - 2 <= int(item.get("year") or 0) <= y_max + 2)
+            ])
+        except Exception:
+            continue
+
+    # 2. Label delle reference iniziali
+    seed_label_ids = list((seed_profile.get("labels") or {}).keys())
+    random.shuffle(seed_label_ids)
+    for lid in seed_label_ids[:seed_label_q]:
+        try:
+            pg = random.randint(1, 3)
+            res = discogs_get(f"/labels/{lid}/releases", params={"per_page": 12, "page": pg})
+            add_ids([item.get("id") for item in res.get("releases", [])])
+        except Exception:
+            continue
+
+    # 3. Label delle proposte del bot che hai messo in Wantlist
+    liked_label_ids = list((feedback.get("pos_label_ids") or {}).keys())
+    random.shuffle(liked_label_ids)
+    for lid in liked_label_ids[:liked_label_q]:
+        try:
+            pg = random.randint(1, 3)
+            res = discogs_get(f"/labels/{lid}/releases", params={"per_page": 12, "page": pg})
+            add_ids([item.get("id") for item in res.get("releases", [])])
+        except Exception:
+            continue
+
+    # 4. Ricerche incrociate su stili attivi (ibridi)
+    if len(active_styles_list) >= 2 and combo_q > 0:
         for _ in range(combo_q):
-            s1, s2 = random.sample(styles_list, 2)
-            yr = random.randint(y_min, y_max)
-            pg = random.randint(1, 5)
-            params = {"type": "release", "style": [s1, s2], "year": yr, "per_page": 10, "page": pg}
+            s1, s2 = random.sample(active_styles_list, 2)
+            params = {
+                "type": "release",
+                "style": [s1, s2],
+                "year": random.randint(y_min, y_max),
+                "per_page": 10,
+                "page": random.randint(1, 4),
+            }
             if random.random() < vinyl_search_share:
                 params["format"] = "Vinyl"
             try:
                 res = discogs_get("/database/search", params=params)
-                add_search_results(res.get("results", []))
+                add_ids([item.get("id") for item in res.get("results", [])])
             except Exception:
                 continue
 
-    # 2. Ricerca per singolo stile su tutto lo spettro configurato
-    for _ in range(style_q):
-        st = random.choice(styles_list)
-        yr = random.randint(y_min, y_max)
-        pg = random.randint(1, 6)
-        params = {"type": "release", "style": st, "year": yr, "per_page": 12, "page": pg}
-        if random.random() < vinyl_search_share:
-            params["format"] = "Vinyl"
-        try:
-            res = discogs_get("/database/search", params=params)
-            add_search_results(res.get("results", []))
-        except Exception:
-            continue
-
-    # 3. Artisti delle reference
-    seed_artist_ids = list(profile.get("artists", {}).keys())
-    if seed_artist_ids and seed_artist_q > 0:
-        random.shuffle(seed_artist_ids)
-        for aid in seed_artist_ids[:seed_artist_q]:
+    # 5. Ricerche su singoli stili attivi (pesando quelli salvati in Wantlist tra le proposte)
+    weighted = active_styles_list[:]
+    for s, c in (feedback.get("pos_styles") or {}).items():
+        if s in active_styles:
+            weighted.extend([s] * min(c, 3))
+    if weighted:
+        for _ in range(style_q):
+            params = {
+                "type": "release",
+                "style": random.choice(weighted),
+                "year": random.randint(y_min, y_max),
+                "per_page": 12,
+                "page": random.randint(1, 5),
+            }
+            if random.random() < vinyl_search_share:
+                params["format"] = "Vinyl"
             try:
-                res = discogs_get(f"/artists/{aid}/releases", params={"per_page": 20, "page": 1})
-                for item in res.get("releases", []):
-                    rid = item.get("main_release") or item.get("id")
-                    yr = int(item.get("year") or 0)
-                    if rid and int(rid) not in seen and int(rid) not in candidate_ids:
-                        if yr == 0 or (y_min - 2 <= yr <= y_max + 2):
-                            candidate_ids.append(int(rid))
-            except Exception:
-                continue
-
-    # 4. Etichette dei seed + Wantlist
-    label_pool = list(profile.get("labels", {}).keys())
-    if label_pool and seed_label_q > 0:
-        random.shuffle(label_pool)
-        for lid in label_pool[:seed_label_q]:
-            try:
-                pg = random.randint(1, 3)
-                res = discogs_get(f"/labels/{lid}/releases", params={"per_page": 12, "page": pg})
-                for item in res.get("releases", []):
-                    rid = item.get("id")
-                    if rid and int(rid) not in seen and int(rid) not in candidate_ids:
-                        candidate_ids.append(int(rid))
-            except Exception:
-                continue
-
-    wl_label_ids = list(wl_profile.get("label_ids", {}).keys())
-    if wl_label_ids and wl_label_q > 0:
-        random.shuffle(wl_label_ids)
-        for lid in wl_label_ids[:wl_label_q]:
-            try:
-                pg = random.randint(1, 3)
-                res = discogs_get(f"/labels/{lid}/releases", params={"per_page": 12, "page": pg})
-                for item in res.get("releases", []):
-                    rid = item.get("id")
-                    if rid and int(rid) not in seen and int(rid) not in candidate_ids:
-                        candidate_ids.append(int(rid))
+                res = discogs_get("/database/search", params=params)
+                add_ids([item.get("id") for item in res.get("results", [])])
             except Exception:
                 continue
 
     random.shuffle(candidate_ids)
-    candidate_ids = list(dict.fromkeys(candidate_ids))[:max_candidates]
+    candidate_ids = candidate_ids[:max_candidates]
 
     session_keys: set[str] = set()
-    scored_hits: list[tuple[float, dict, float, int, int, list[str]]] = []
+    scored_hits = []
     max_alerts = int(cfg.get("max_alerts_per_run", 4))
-    min_score = float(cfg.get("min_alert_score", 0.50))
+    min_score = float(cfg.get("min_alert_score", 0.44))
 
     for rid in candidate_ids:
         if rid in seen:
@@ -663,33 +659,50 @@ def main():
             detail = discogs_get(f"/releases/{rid}")
         except Exception:
             continue
-
         seen.add(rid)
 
-        if not passes_hard_filters(detail, cfg, wl_profile, session_keys):
+        if not passes_hard_filters(detail, cfg, wanted_rids, wanted_mids, seed_profile, session_keys):
             continue
 
-        score, ratio, have, want, text_hits = compute_score(detail, cfg, profile, wl_profile)
+        score, ratio, have, want, text_hits = compute_score(detail, cfg, seed_profile, feedback, active_styles)
         if score >= min_score:
             scored_hits.append((score, detail, ratio, have, want, text_hits))
 
     scored_hits.sort(key=lambda x: x[0], reverse=True)
     sent_keys: set[str] = set()
     sent_count = 0
+
     for score, detail, ratio, have, want, text_hits in scored_hits:
         art_names = [a.get("name", "") for a in (detail.get("artists") or []) if a.get("name")]
         key = normalize_release_key(detail.get("title", ""), art_names)
         if key != "::" and key in sent_keys:
             continue
+
         msg = format_alert(detail, score, ratio, have, want, text_hits, cfg)
         send_telegram(msg)
+
+        rid = int(detail.get("id"))
+        proposals[str(rid)] = {
+            "master_id": detail.get("master_id"),
+            "styles": (detail.get("styles") or []) + (detail.get("genres") or []),
+            "labels": [l.get("name", "") for l in (detail.get("labels") or []) if l.get("name")],
+            "label_ids": {
+                str(l.get("id")): l.get("name", "")
+                for l in (detail.get("labels") or [])
+                if l.get("id") and l.get("name")
+            },
+            "artists": art_names,
+            "score": score,
+        }
+
         if key != "::":
             sent_keys.add(key)
         sent_count += 1
         if sent_count >= max_alerts:
             break
 
-    save_json("seen_ids.json", sorted(seen))
+    save_json(SEEN_FILE, sorted(seen))
+    save_json(HISTORY_FILE, history)
 
 
 if __name__ == "__main__":
