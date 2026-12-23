@@ -213,6 +213,80 @@
         "Alessandro Del Fabbro"
       ],
       "score": 0.633
+    },
+    "1152886": {
+      "master_id": 76374,
+      "styles": [
+        "House",
+        "Acid House",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Not On Label (David Alvarado Self-released)"
+      ],
+      "label_ids": {
+        "1343396": "Not On Label (David Alvarado Self-released)"
+      },
+      "artists": [
+        "David Alvarado"
+      ],
+      "score": 0.92
+    },
+    "6742": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Residual Recordings"
+      ],
+      "label_ids": {
+        "68": "Residual Recordings"
+      },
+      "artists": [
+        "Fabrice Lig"
+      ],
+      "score": 0.85
+    },
+    "688055": {
+      "master_id": 1714539,
+      "styles": [
+        "Downtempo",
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "M&G (2)"
+      ],
+      "label_ids": {
+        "1171228": "M&G (2)"
+      },
+      "artists": [
+        "Darlow"
+      ],
+      "score": 0.712
+    },
+    "2045042": {
+      "master_id": 830056,
+      "styles": [
+        "Acid",
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "BEV Music"
+      ],
+      "label_ids": {
+        "34639": "BEV Music"
+      },
+      "artists": [
+        "Ed. D.K.",
+        "IVE (6)"
+      ],
+      "score": 0.695
     }
   }
 }
