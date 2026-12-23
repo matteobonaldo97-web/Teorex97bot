@@ -437,6 +437,79 @@
         "Rhythm Doctor"
       ],
       "score": 0.77
+    },
+    "224748": {
+      "master_id": 166714,
+      "styles": [
+        "Acid House",
+        "Experimental",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Aqua Regia"
+      ],
+      "score": 0.876
+    },
+    "13773893": {
+      "master_id": 268379,
+      "styles": [
+        "House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Rhythm Beat"
+      ],
+      "label_ids": {
+        "5417": "Rhythm Beat"
+      },
+      "artists": [
+        "L Factor"
+      ],
+      "score": 0.807
+    },
+    "157164": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Ramjac Corporation"
+      ],
+      "score": 0.807
+    },
+    "1751519": {
+      "master_id": null,
+      "styles": [
+        "House",
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Stiletto"
+      ],
+      "label_ids": {
+        "15519": "Stiletto"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.777
     }
   }
 }
