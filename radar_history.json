@@ -287,6 +287,82 @@
         "IVE (6)"
       ],
       "score": 0.695
+    },
+    "221078": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Breakbeat",
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "Fungus Productions"
+      ],
+      "label_ids": {
+        "12932": "Fungus Productions"
+      },
+      "artists": [
+        "ABA Structure"
+      ],
+      "score": 0.749
+    },
+    "4617911": {
+      "master_id": 561895,
+      "styles": [
+        "Synth-pop",
+        "Electronic",
+        "Pop"
+      ],
+      "labels": [
+        "CBS"
+      ],
+      "label_ids": {
+        "3072": "CBS"
+      },
+      "artists": [
+        "Grant Stevens"
+      ],
+      "score": 0.69
+    },
+    "3282378": {
+      "master_id": 69915,
+      "styles": [
+        "Synth-pop",
+        "Electronic",
+        "Rock",
+        "Pop"
+      ],
+      "labels": [
+        "Atlantic",
+        "ZTT"
+      ],
+      "label_ids": {
+        "681": "Atlantic",
+        "159": "ZTT"
+      },
+      "artists": [
+        "Frankie Goes To Hollywood"
+      ],
+      "score": 0.651
+    },
+    "228807": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Diät"
+      ],
+      "label_ids": {
+        "12711": "Diät"
+      },
+      "artists": [
+        "James Din A4"
+      ],
+      "score": 0.647
     }
   }
 }
