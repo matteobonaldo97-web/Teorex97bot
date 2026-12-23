@@ -70,6 +70,79 @@
         "Heib"
       ],
       "score": 0.492
+    },
+    "91264": {
+      "master_id": 311382,
+      "styles": [
+        "Electro",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Satamile Records NYC"
+      ],
+      "label_ids": {
+        "2425": "Satamile Records NYC"
+      },
+      "artists": [
+        "Airlocktronics"
+      ],
+      "score": 0.784
+    },
+    "620095": {
+      "master_id": null,
+      "styles": [
+        "Experimental",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Disaster Area"
+      ],
+      "label_ids": {
+        "13825": "Disaster Area"
+      },
+      "artists": [
+        "Reznicek",
+        "Felix Kubin",
+        "Mark Mancha"
+      ],
+      "score": 0.775
+    },
+    "3733972": {
+      "master_id": 709071,
+      "styles": [
+        "Hardcore",
+        "Ambient",
+        "Rock"
+      ],
+      "labels": [
+        "Tag Rag"
+      ],
+      "label_ids": {
+        "62997": "Tag Rag"
+      },
+      "artists": [
+        "Rise From The Dead"
+      ],
+      "score": 0.716
+    },
+    "3123622": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Mary Joy Recordings"
+      ],
+      "label_ids": {
+        "14473": "Mary Joy Recordings"
+      },
+      "artists": [
+        "Candle (4)"
+      ],
+      "score": 0.678
     }
   }
 }
