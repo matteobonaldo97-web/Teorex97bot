@@ -1,109 +1,92 @@
 {
   "years": {
     "min": 1989,
-    "max": 2008,
-    "auto_from_wantlist": true,
-    "floor": 1985,
-    "ceil": 2016
+    "max": 2008
   },
-  "formats_allowed": ["Vinyl", "CD"],
-  "exclude_descriptions": ["Unofficial Release"],
-
-  "market": {
-    "max_total_eur": 25,
-    "ideal_total_eur": 15,
-    "assumed_shipping_eur": 6,
-    "vgplus_listing_factor": 0.7,
-    "fx_to_eur": { "USD": 0.85, "GBP": 1.15 }
+  "styles": [
+    "Techno",
+    "Deep House",
+    "Tech House",
+    "Acid House",
+    "Acid",
+    "Breakbeat",
+    "Breaks",
+    "Electro",
+    "Experimental",
+    "Ambient",
+    "Industrial",
+    "Tribal",
+    "Progressive House",
+    "Progressive Trance",
+    "Trance",
+    "Dub",
+    "Minimal",
+    "Jungle"
+  ],
+  "excluded_styles": [
+    "Dance-pop",
+    "Pop Rap",
+    "Eurodance"
+  ],
+  "scarcity": {
+    "max_have": 100,
+    "min_want_above_have": 100,
+    "target_want_surplus": 200,
+    "min_want_have_ratio": 2.0,
+    "ultra_rare_max_have": 35
   },
-
-  "lanes": {
-    "rarity": { "max_have": 80, "min_want": 8, "min_ratio": 1.5 },
-    "gem": { "max_have": 400, "min_want": 2, "min_taste": 0.55 }
-  },
-
   "quality": {
-    "min_rating_avg": 3.8,
-    "min_rating_count": 10,
-    "exempt_have": 25
+    "min_rating_avg": 4.0,
+    "min_rating_count": 10
   },
-
-  "weights": {
-    "taste": 0.38,
-    "demand": 0.30,
-    "price": 0.17,
-    "quality": 0.10,
-    "text": 0.05
+  "market": {
+    "require_for_sale": true,
+    "max_for_sale": 3,
+    "ideal_max_price": 22,
+    "hard_max_price": 35,
+    "best_deal_discount_ratio": 0.30
   },
-  "taste_weights": {
-    "style": 0.50,
-    "label": 0.18,
-    "artist": 0.14,
-    "year": 0.10,
-    "format": 0.08
+  "format_preference": {
+    "vinyl_search_share": 0.85,
+    "vinyl_score": 1.0,
+    "non_vinyl_score": 0.55
   },
-
-  "profile": {
-    "username": "",
-    "refresh_hours": 24,
-    "max_wantlist_items": 1500,
-    "max_collection_items": 3000,
-    "skip_owned": true,
-    "exclude_same_master": true,
-    "half_life_days": 240,
-    "min_recency_weight": 0.3,
-    "min_items_for_taste": 15
+  "hybrid_preference": {
+    "prefer_multi_style": true,
+    "min_styles_for_bonus": 2,
+    "combo_search_queries": 5
   },
-
-  "feedback": {
-    "min_age_days": 10,
-    "min_resolved": 15,
-    "min_hits": 2,
-    "prior_strength": 6,
-    "mult_min": 0.6,
-    "mult_max": 1.5
-  },
-
-  "scan": {
-    "max_details_per_run": 90,
-    "time_budget_sec": 600,
-    "min_pool_score": 0.45,
-    "pool_max_age_days": 5,
-    "pool_max_size": 600,
-    "seen_ttl_days": 30
-  },
-
   "discovery": {
-    "style_queries": 8,
-    "explore_queries": 4,
-    "artist_queries": 3,
-    "label_queries": 3,
-    "styles_pool": [
-      "Abstract", "Acid", "Acid House", "Ambient", "Bassline", "Big Beat", "Bleep",
-      "Breakbeat", "Breakcore", "Breaks", "Broken Beat", "Dark Ambient", "Darkwave",
-      "Deep House", "Deep Techno", "Disco", "Downtempo", "Drone", "Drum n Bass", "Dub",
-      "Dub Techno", "Dubstep", "EBM", "Electro", "Electroclash", "Eurodance", "Experimental",
-      "Garage House", "Glitch", "Goa Trance", "Hard House", "Hard Techno", "Hard Trance",
-      "Hardcore", "Hi NRG", "House", "IDM", "Illbient", "Industrial", "Italo-Disco",
-      "Italo House", "Jungle", "Leftfield", "Makina", "Minimal", "Minimal Techno",
-      "Musique Concrète", "Neo Trance", "New Beat", "Noise", "Nu-Disco", "Power Noise",
-      "Progressive Breaks", "Progressive House", "Progressive Trance", "Psy-Trance",
-      "Rhythmic Noise", "Schranz", "Speed Garage", "Synth-pop", "Tech House", "Tech Trance",
-      "Techno", "Trance", "Tribal", "Trip Hop", "UK Garage"
-    ]
+    "seed_artist_queries": 2,
+    "seed_label_queries": 2,
+    "targeted_style_queries": 6,
+    "wantlist_label_queries": 2,
+    "max_candidates_per_run": 70
   },
-
-  "digest": {
-    "count": 10,
-    "recheck_top_n": 30,
-    "lane_quota": { "rarity": 6, "gem": 4 },
-    "max_per_style": 2
+  "wantlist": {
+    "enabled": true,
+    "username": "",
+    "max_items": 300,
+    "skip_already_wanted": true
   },
-
-  "link": { "marketplace_query": "" },
-
-  "text_keywords": [
-    "limited", "white label", "test pressing", "hand stamped", "numbered",
-    "private press", "one-sided", "promo only"
+  "weights": {
+    "style_match": 0.16,
+    "hybrid_match": 0.14,
+    "ratio_score": 0.28,
+    "taste_match": 0.12,
+    "price_score": 0.16,
+    "text_signal": 0.06,
+    "era_match": 0.04,
+    "format_match": 0.04
+  },
+  "min_alert_score": 0.50,
+  "max_alerts_per_run": 4,
+  "seed_release_ids": [
+    148465, 173725, 52048, 1229296, 730708, 769461,
+    452995, 282395, 1959305, 1210610, 19148953, 129963,
+    6632671, 13738496, 3965992
+  ],
+  "seed_master_ids": [
+    62460
   ]
 }
