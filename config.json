@@ -3,83 +3,71 @@
     "min": 1989,
     "max": 2008
   },
-  "styles": [
-    "Techno",
-    "Deep House",
-    "Tech House",
-    "Acid House",
-    "Acid",
-    "Breakbeat",
-    "Breaks",
-    "Electro",
-    "Experimental",
-    "Ambient",
-    "Industrial",
-    "Tribal",
-    "Progressive House",
-    "Progressive Trance",
-    "Trance",
-    "Dub",
-    "Minimal",
-    "Jungle"
-  ],
+  "styles": [],
   "excluded_styles": [
+    "Trance",
+    "Progressive Trance",
+    "Goa Trance",
+    "Psy-Trance",
+    "Hard Trance",
+    "Eurodance",
+    "Euro House",
     "Dance-pop",
-    "Pop Rap",
-    "Eurodance"
+    "Italo Dance"
   ],
   "scarcity": {
-    "max_have": 100,
-    "min_want_above_have": 100,
-    "target_want_surplus": 200,
-    "min_want_have_ratio": 2.0,
-    "ultra_rare_max_have": 35
+    "max_have": 250,
+    "min_want_above_have": 0,
+    "target_want_surplus": 100,
+    "min_want_have_ratio": 0.9,
+    "ultra_rare_max_have": 40
   },
   "quality": {
     "min_rating_avg": 4.0,
-    "min_rating_count": 10
+    "min_rating_count": 12
   },
   "market": {
     "require_for_sale": true,
-    "max_for_sale": 3,
-    "ideal_max_price": 22,
+    "max_for_sale": 8,
+    "ideal_max_price": 20,
     "hard_max_price": 35,
     "best_deal_discount_ratio": 0.30
   },
   "format_preference": {
-    "vinyl_search_share": 0.85,
+    "vinyl_search_share": 0.88,
     "vinyl_score": 1.0,
-    "non_vinyl_score": 0.55
+    "non_vinyl_score": 0.50
   },
   "hybrid_preference": {
     "prefer_multi_style": true,
     "min_styles_for_bonus": 2,
-    "combo_search_queries": 5
+    "combo_search_queries": 4
   },
   "discovery": {
-    "seed_artist_queries": 2,
-    "seed_label_queries": 2,
-    "targeted_style_queries": 6,
-    "wantlist_label_queries": 2,
-    "max_candidates_per_run": 70
+    "seed_artist_queries": 4,
+    "seed_label_queries": 4,
+    "targeted_style_queries": 4,
+    "liked_label_queries": 2,
+    "max_candidates_per_run": 65
   },
   "wantlist": {
     "enabled": true,
     "username": "",
-    "max_items": 300,
-    "skip_already_wanted": true
+    "max_items": 400,
+    "skip_already_wanted": true,
+    "learn_only_from_bot_proposals": true
   },
   "weights": {
-    "style_match": 0.16,
+    "style_match": 0.22,
     "hybrid_match": 0.14,
-    "ratio_score": 0.28,
-    "taste_match": 0.12,
-    "price_score": 0.16,
-    "text_signal": 0.06,
-    "era_match": 0.04,
+    "ratio_score": 0.14,
+    "taste_match": 0.24,
+    "price_score": 0.14,
+    "text_signal": 0.05,
+    "era_match": 0.03,
     "format_match": 0.04
   },
-  "min_alert_score": 0.50,
+  "min_alert_score": 0.44,
   "max_alerts_per_run": 4,
   "seed_release_ids": [
     148465, 173725, 52048, 1229296, 730708, 769461,
