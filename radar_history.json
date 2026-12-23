@@ -363,6 +363,80 @@
         "James Din A4"
       ],
       "score": 0.647
+    },
+    "64549": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Salo"
+      ],
+      "label_ids": {
+        "1992": "Salo"
+      },
+      "artists": [
+        "Motor"
+      ],
+      "score": 0.856
+    },
+    "1855471": {
+      "master_id": null,
+      "styles": [
+        "Acid House",
+        "Acid",
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "Manic Records (2)"
+      ],
+      "label_ids": {
+        "32333": "Manic Records (2)"
+      },
+      "artists": [
+        "Jeremiah"
+      ],
+      "score": 0.844
+    },
+    "432404": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Börft Records"
+      ],
+      "label_ids": {
+        "1902": "Börft Records"
+      },
+      "artists": [
+        "Paul Kelday"
+      ],
+      "score": 0.834
+    },
+    "90281": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Aqua Regia",
+        "Rhythm Doctor"
+      ],
+      "score": 0.77
     }
   }
 }
