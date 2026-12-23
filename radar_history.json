@@ -510,6 +510,83 @@
         "Various"
       ],
       "score": 0.777
+    },
+    "225175": {
+      "master_id": null,
+      "styles": [
+        "House",
+        "Electro",
+        "Experimental",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Aqua Regia"
+      ],
+      "score": 0.932
+    },
+    "237488": {
+      "master_id": null,
+      "styles": [
+        "Breaks",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Ozone Recordings"
+      ],
+      "label_ids": {
+        "10112": "Ozone Recordings"
+      },
+      "artists": [
+        "Those Meddlesome Kids"
+      ],
+      "score": 0.878
+    },
+    "998727": {
+      "master_id": 1257243,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Funk / Soul",
+        "Hip Hop",
+        "Jazz",
+        "Rock"
+      ],
+      "labels": [
+        "Us Vs Them"
+      ],
+      "label_ids": {
+        "89156": "Us Vs Them"
+      },
+      "artists": [
+        "Wrongtom"
+      ],
+      "score": 0.822
+    },
+    "8767387": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Vinyl Republik"
+      ],
+      "label_ids": {
+        "70346": "Vinyl Republik"
+      },
+      "artists": [
+        "Pete Samples"
+      ],
+      "score": 0.82
     }
   }
 }
