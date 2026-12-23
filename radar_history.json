@@ -143,6 +143,76 @@
         "Candle (4)"
       ],
       "score": 0.678
+    },
+    "15235296": {
+      "master_id": 91161,
+      "styles": [
+        "House",
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "Mondo Records (2)"
+      ],
+      "label_ids": {
+        "38601": "Mondo Records (2)"
+      },
+      "artists": [
+        "Leveller"
+      ],
+      "score": 0.752
+    },
+    "1132298": {
+      "master_id": 73212,
+      "styles": [
+        "IDM",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Expanding Records"
+      ],
+      "label_ids": {
+        "3797": "Expanding Records"
+      },
+      "artists": [
+        "Orla Wren"
+      ],
+      "score": 0.676
+    },
+    "2852032": {
+      "master_id": 21039,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Fuel (4)"
+      ],
+      "label_ids": {
+        "595195": "Fuel (4)"
+      },
+      "artists": [
+        "Tipper"
+      ],
+      "score": 0.672
+    },
+    "12667684": {
+      "master_id": 1439404,
+      "styles": [
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "UILDM"
+      ],
+      "label_ids": {
+        "533882": "UILDM"
+      },
+      "artists": [
+        "Alessandro Del Fabbro"
+      ],
+      "score": 0.633
     }
   }
 }
