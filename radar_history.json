@@ -587,6 +587,81 @@
         "Pete Samples"
       ],
       "score": 0.82
+    },
+    "91608": {
+      "master_id": 31030,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Thee J Johanz"
+      ],
+      "score": 0.911
+    },
+    "90016": {
+      "master_id": 166714,
+      "styles": [
+        "Deep House",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs",
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Aqua Regia"
+      ],
+      "score": 0.9
+    },
+    "12577950": {
+      "master_id": 1429432,
+      "styles": [
+        "Experimental",
+        "Techno",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Börft Records"
+      ],
+      "label_ids": {
+        "1902": "Börft Records"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.883
+    },
+    "90767": {
+      "master_id": 31025,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Anthony Manning"
+      ],
+      "score": 0.869
     }
   }
 }
