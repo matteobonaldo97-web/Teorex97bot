@@ -1,0 +1,75 @@
+{
+  "proposals": {
+    "125332": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Auftrieb"
+      ],
+      "label_ids": {
+        "2701": "Auftrieb"
+      },
+      "artists": [
+        "Heib"
+      ],
+      "score": 0.744
+    },
+    "755252": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Minuendo Recordings"
+      ],
+      "label_ids": {
+        "44664": "Minuendo Recordings"
+      },
+      "artists": [
+        "Musex"
+      ],
+      "score": 0.643
+    },
+    "886116": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Sound Real Records"
+      ],
+      "label_ids": {
+        "80724": "Sound Real Records"
+      },
+      "artists": [
+        "Brando Mennella",
+        "Federica Baby Doll"
+      ],
+      "score": 0.581
+    },
+    "1560015": {
+      "master_id": 55419,
+      "styles": [
+        "House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "International Deejay Gigolo Records"
+      ],
+      "label_ids": {
+        "313": "International Deejay Gigolo Records"
+      },
+      "artists": [
+        "Heib"
+      ],
+      "score": 0.492
+    }
+  }
+}
