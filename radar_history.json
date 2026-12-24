@@ -960,6 +960,79 @@
         "Olive Oil"
       ],
       "score": 0.763
+    },
+    "9467037": {
+      "master_id": 1101226,
+      "styles": [
+        "Breakbeat",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Psychoactive"
+      ],
+      "label_ids": {
+        "3557": "Psychoactive"
+      },
+      "artists": [
+        "2DJS"
+      ],
+      "score": 0.933
+    },
+    "976414": {
+      "master_id": 93967,
+      "styles": [
+        "Techno",
+        "Tribal",
+        "Electronic"
+      ],
+      "labels": [
+        "Vendetta Records"
+      ],
+      "label_ids": {
+        "1840": "Vendetta Records"
+      },
+      "artists": [
+        "Playboy"
+      ],
+      "score": 0.893
+    },
+    "3487764": {
+      "master_id": 1386487,
+      "styles": [
+        "Tribal",
+        "Tribal House",
+        "Electronic"
+      ],
+      "labels": [
+        "Island Records"
+      ],
+      "label_ids": {
+        "8377": "Island Records"
+      },
+      "artists": [
+        "Professor Trance",
+        "The Energisers"
+      ],
+      "score": 0.88
+    },
+    "261860": {
+      "master_id": null,
+      "styles": [
+        "Tribal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Fresh Flavour"
+      ],
+      "label_ids": {
+        "28686": "Fresh Flavour"
+      },
+      "artists": [
+        "Effectiveº¹"
+      ],
+      "score": 0.871
     }
   }
 }
