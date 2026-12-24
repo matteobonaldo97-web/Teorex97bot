@@ -1838,6 +1838,77 @@
         "The Underground Track Snatchers"
       ],
       "score": 0.728
+    },
+    "856334": {
+      "master_id": null,
+      "styles": [
+        "Instrumental",
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Tri-Eight Music Supplies"
+      ],
+      "label_ids": {
+        "37305": "Tri-Eight Music Supplies"
+      },
+      "artists": [
+        "Fat Jon"
+      ],
+      "score": 0.802
+    },
+    "430527": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Noise",
+        "Electronic"
+      ],
+      "labels": [
+        "Synchron"
+      ],
+      "label_ids": {
+        "23671": "Synchron"
+      },
+      "artists": [
+        "Ralph Steinbrüchel"
+      ],
+      "score": 0.79
+    },
+    "596733": {
+      "master_id": 926299,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Blackwiz Records"
+      ],
+      "label_ids": {
+        "7630": "Blackwiz Records"
+      },
+      "artists": [
+        "Kings Of Tomorrow"
+      ],
+      "score": 0.785
+    },
+    "1661646": {
+      "master_id": 509313,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Big Beat"
+      ],
+      "label_ids": {
+        "1965": "Big Beat"
+      },
+      "artists": [
+        "Robert Manos (2)"
+      ],
+      "score": 0.769
     }
   }
 }
