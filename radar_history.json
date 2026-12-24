@@ -1766,6 +1766,78 @@
         "Dub War"
       ],
       "score": 0.787
+    },
+    "1558126": {
+      "master_id": null,
+      "styles": [
+        "Acid",
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "Biatch Corp Recordings"
+      ],
+      "label_ids": {
+        "127214": "Biatch Corp Recordings"
+      },
+      "artists": [
+        "Ascii Disko"
+      ],
+      "score": 0.792
+    },
+    "10336500": {
+      "master_id": 155543,
+      "styles": [
+        "Acid House",
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "20:20 Vision"
+      ],
+      "label_ids": {
+        "15": "20:20 Vision"
+      },
+      "artists": [
+        "Plan Tec",
+        "Paul Woolford"
+      ],
+      "score": 0.789
+    },
+    "1183742": {
+      "master_id": null,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Superb Entertainment Records"
+      ],
+      "label_ids": {
+        "76581": "Superb Entertainment Records"
+      },
+      "artists": [
+        "The Anointed Pace Sisters"
+      ],
+      "score": 0.753
+    },
+    "1292618": {
+      "master_id": null,
+      "styles": [
+        "Breakbeat",
+        "Electronic"
+      ],
+      "labels": [
+        "R2M Phusion Records"
+      ],
+      "label_ids": {
+        "1550164": "R2M Phusion Records"
+      },
+      "artists": [
+        "DJ Suave",
+        "The Underground Track Snatchers"
+      ],
+      "score": 0.728
     }
   }
 }
