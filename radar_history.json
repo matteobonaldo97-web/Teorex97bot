@@ -1248,6 +1248,77 @@
         "The Bush Chemists"
       ],
       "score": 0.599
+    },
+    "98568": {
+      "master_id": null,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Reggae"
+      ],
+      "labels": [
+        "Bluetrain"
+      ],
+      "label_ids": {
+        "3383": "Bluetrain"
+      },
+      "artists": [
+        "Bluetrain"
+      ],
+      "score": 0.893
+    },
+    "1189090": {
+      "master_id": 119177,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Hakatak Records"
+      ],
+      "label_ids": {
+        "610": "Hakatak Records"
+      },
+      "artists": [
+        "Think Tank"
+      ],
+      "score": 0.829
+    },
+    "1960780": {
+      "master_id": 187158,
+      "styles": [
+        "Breakcore",
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "Sprengstoff Recordings"
+      ],
+      "label_ids": {
+        "16913": "Sprengstoff Recordings"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.818
+    },
+    "1121729": {
+      "master_id": null,
+      "styles": [
+        "Hip Hop",
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "Nitrous Oxide Records"
+      ],
+      "label_ids": {
+        "5044": "Nitrous Oxide Records"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.805
     }
   }
 }
