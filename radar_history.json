@@ -1390,6 +1390,83 @@
         "Deejef"
       ],
       "score": 0.852
+    },
+    "36240": {
+      "master_id": 19573,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Resonance (5)"
+      ],
+      "label_ids": {
+        "185627": "Resonance (5)"
+      },
+      "artists": [
+        "Auditiv Experience"
+      ],
+      "score": 0.968
+    },
+    "7429849": {
+      "master_id": 394819,
+      "styles": [
+        "Progressive House",
+        "House",
+        "Breaks",
+        "Techno",
+        "Downtempo",
+        "Electronic"
+      ],
+      "labels": [
+        "Blue Beat (2)"
+      ],
+      "label_ids": {
+        "57924": "Blue Beat (2)"
+      },
+      "artists": [
+        "Paradise Organisation"
+      ],
+      "score": 0.907
+    },
+    "785025": {
+      "master_id": 133324,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Neue Berliner Initiative"
+      ],
+      "label_ids": {
+        "7600": "Neue Berliner Initiative"
+      },
+      "artists": [
+        "Kyborg",
+        "Sarah Marrs"
+      ],
+      "score": 0.774
+    },
+    "3461694": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Velvet Records",
+        "ZYX Music"
+      ],
+      "label_ids": {
+        "25136": "Velvet Records",
+        "561": "ZYX Music"
+      },
+      "artists": [
+        "Paulo Da Silva"
+      ],
+      "score": 0.703
     }
   }
 }
