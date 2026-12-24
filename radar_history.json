@@ -1982,6 +1982,60 @@
         "Inner Science"
       ],
       "score": 0.814
+    },
+    "411637": {
+      "master_id": null,
+      "styles": [
+        "Acid House",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Headinghome Recordings"
+      ],
+      "label_ids": {
+        "13693": "Headinghome Recordings"
+      },
+      "artists": [
+        "Hotlips",
+        "Hawkeye"
+      ],
+      "score": 0.8
+    },
+    "33541140": {
+      "master_id": 3795387,
+      "styles": [
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "Royal Crown"
+      ],
+      "label_ids": {
+        "32774": "Royal Crown"
+      },
+      "artists": [
+        "Sister Nancy",
+        "RCola"
+      ],
+      "score": 0.751
+    },
+    "105224": {
+      "master_id": 217047,
+      "styles": [
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "Ibiza Records"
+      ],
+      "label_ids": {
+        "2785": "Ibiza Records"
+      },
+      "artists": [
+        "Potential Bad Boy"
+      ],
+      "score": 0.746
     }
   }
 }
