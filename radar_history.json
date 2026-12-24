@@ -662,6 +662,80 @@
         "Anthony Manning"
       ],
       "score": 0.869
+    },
+    "223985": {
+      "master_id": 614584,
+      "styles": [
+        "Techno",
+        "Experimental",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Börft Records"
+      ],
+      "label_ids": {
+        "1902": "Börft Records"
+      },
+      "artists": [
+        "Villa Åbo"
+      ],
+      "score": 0.968
+    },
+    "1626092": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Synth-pop",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Information"
+      ],
+      "label_ids": {
+        "75270": "Information"
+      },
+      "artists": [
+        "Frak"
+      ],
+      "score": 0.835
+    },
+    "721790": {
+      "master_id": 1990195,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "DB Records"
+      ],
+      "label_ids": {
+        "8629": "DB Records"
+      },
+      "artists": [
+        "Loveclub",
+        "Cdee & Dove"
+      ],
+      "score": 0.829
+    },
+    "162231": {
+      "master_id": 555929,
+      "styles": [
+        "Downtempo",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Beggars Banquet"
+      ],
+      "label_ids": {
+        "2056": "Beggars Banquet"
+      },
+      "artists": [
+        "Bowery Electric"
+      ],
+      "score": 0.807
     }
   }
 }
