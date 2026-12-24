@@ -2407,6 +2407,75 @@
         "Viernull"
       ],
       "score": 0.783
+    },
+    "3192679": {
+      "master_id": 19186,
+      "styles": [
+        "House",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "ITM Music"
+      ],
+      "label_ids": {
+        "6865": "ITM Music"
+      },
+      "artists": [
+        "Quartz (2)"
+      ],
+      "score": 0.848
+    },
+    "850754": {
+      "master_id": 120488,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "BSBi"
+      ],
+      "label_ids": {
+        "497846": "BSBi"
+      },
+      "artists": [
+        "Bipo"
+      ],
+      "score": 0.824
+    },
+    "1860577": {
+      "master_id": 53774,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "4th & Broadway"
+      ],
+      "label_ids": {
+        "158452": "4th & Broadway"
+      },
+      "artists": [
+        "Mondeé Oliver"
+      ],
+      "score": 0.824
+    },
+    "1979741": {
+      "master_id": 342756,
+      "styles": [
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Smiley Smile"
+      ],
+      "label_ids": {
+        "15636": "Smiley Smile"
+      },
+      "artists": [
+        "Tannenhof"
+      ],
+      "score": 0.745
     }
   }
 }
