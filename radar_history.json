@@ -2329,6 +2329,84 @@
         "Chris Many"
       ],
       "score": 0.78
+    },
+    "6651642": {
+      "master_id": null,
+      "styles": [
+        "Experimental",
+        "Electronic",
+        "Folk, World, & Country",
+        "Stage & Screen"
+      ],
+      "labels": [
+        "Babylone"
+      ],
+      "label_ids": {
+        "803374": "Babylone"
+      },
+      "artists": [
+        "Joseph Racaille",
+        "Parazite"
+      ],
+      "score": 0.829
+    },
+    "5790588": {
+      "master_id": 310232,
+      "styles": [
+        "Synth-pop",
+        "Electronic",
+        "Hip Hop",
+        "Pop"
+      ],
+      "labels": [
+        "Not On Label (Ashlee Simpson Self-released)"
+      ],
+      "label_ids": {
+        "702375": "Not On Label (Ashlee Simpson Self-released)"
+      },
+      "artists": [
+        "Ashlee Simpson"
+      ],
+      "score": 0.825
+    },
+    "3697889": {
+      "master_id": 66643,
+      "styles": [
+        "Experimental",
+        "Electronic",
+        "Jazz"
+      ],
+      "labels": [
+        "T.E.C. Tones",
+        "Elemental"
+      ],
+      "label_ids": {
+        "41967": "T.E.C. Tones",
+        "57675": "Elemental"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.819
+    },
+    "11603191": {
+      "master_id": null,
+      "styles": [
+        "Synth-pop",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Not On Label"
+      ],
+      "label_ids": {
+        "1818": "Not On Label"
+      },
+      "artists": [
+        "Sexofrigolator",
+        "Viernull"
+      ],
+      "score": 0.783
     }
   }
 }
