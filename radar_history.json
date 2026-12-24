@@ -2185,6 +2185,75 @@
         "Thee Moths"
       ],
       "score": 0.804
+    },
+    "292166": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Subway Dance"
+      ],
+      "label_ids": {
+        "9789": "Subway Dance"
+      },
+      "artists": [
+        "Hypp & Krimson"
+      ],
+      "score": 0.85
+    },
+    "172591": {
+      "master_id": 2414320,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Interfisch Records"
+      ],
+      "label_ids": {
+        "539935": "Interfisch Records"
+      },
+      "artists": [
+        "System 01"
+      ],
+      "score": 0.85
+    },
+    "834840": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Tribal",
+        "Electronic"
+      ],
+      "labels": [
+        "No Home"
+      ],
+      "label_ids": {
+        "70978": "No Home"
+      },
+      "artists": [
+        "Unknown Artist"
+      ],
+      "score": 0.838
+    },
+    "254940": {
+      "master_id": 707565,
+      "styles": [
+        "Progressive House",
+        "Electronic"
+      ],
+      "labels": [
+        "Savage Bliss"
+      ],
+      "label_ids": {
+        "10053": "Savage Bliss"
+      },
+      "artists": [
+        "Short N Curly"
+      ],
+      "score": 0.823
     }
   }
 }
