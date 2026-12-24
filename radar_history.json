@@ -1622,6 +1622,79 @@
         "Ofra Haza"
       ],
       "score": 0.85
+    },
+    "349535": {
+      "master_id": 463251,
+      "styles": [
+        "Experimental",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Endpoint"
+      ],
+      "label_ids": {
+        "11786": "Endpoint"
+      },
+      "artists": [
+        "Rehab."
+      ],
+      "score": 0.826
+    },
+    "4715409": {
+      "master_id": 620864,
+      "styles": [
+        "Downtempo",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Mercury"
+      ],
+      "label_ids": {
+        "39357": "Mercury"
+      },
+      "artists": [
+        "Claude Challe",
+        "Carlos Campos"
+      ],
+      "score": 0.822
+    },
+    "648642": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Tri-Eight Music Supplies"
+      ],
+      "label_ids": {
+        "37305": "Tri-Eight Music Supplies"
+      },
+      "artists": [
+        "Sonic Sum"
+      ],
+      "score": 0.822
+    },
+    "2782595": {
+      "master_id": 321419,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Big Dada Recordings"
+      ],
+      "label_ids": {
+        "1103": "Big Dada Recordings"
+      },
+      "artists": [
+        "Infinite Livez"
+      ],
+      "score": 0.792
     }
   }
 }
