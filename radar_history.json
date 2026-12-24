@@ -2111,6 +2111,80 @@
         "Free Kitten"
       ],
       "score": 0.88
+    },
+    "1375134": {
+      "master_id": 783943,
+      "styles": [
+        "Abstract",
+        "Electronic"
+      ],
+      "labels": [
+        "More Music NY"
+      ],
+      "label_ids": {
+        "25765": "More Music NY"
+      },
+      "artists": [
+        "Levon Vincent"
+      ],
+      "score": 0.823
+    },
+    "1481534": {
+      "master_id": 59898,
+      "styles": [
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "Renk Records"
+      ],
+      "label_ids": {
+        "2745": "Renk Records"
+      },
+      "artists": [
+        "M-Beat"
+      ],
+      "score": 0.816
+    },
+    "882114": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Fiveman Army"
+      ],
+      "label_ids": {
+        "206173": "Fiveman Army"
+      },
+      "artists": [
+        "EL-P",
+        "Ambivalence",
+        "BCBA",
+        "Numb (2)"
+      ],
+      "score": 0.811
+    },
+    "3119716": {
+      "master_id": 817341,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Rock",
+        "Folk, World, & Country"
+      ],
+      "labels": [
+        "Stolenwine Records"
+      ],
+      "label_ids": {
+        "13139": "Stolenwine Records"
+      },
+      "artists": [
+        "Thee Moths"
+      ],
+      "score": 0.804
     }
   }
 }
