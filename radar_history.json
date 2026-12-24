@@ -1695,6 +1695,77 @@
         "Infinite Livez"
       ],
       "score": 0.792
+    },
+    "82848": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Tritone"
+      ],
+      "label_ids": {
+        "1476": "Tritone"
+      },
+      "artists": [
+        "Electronic Data Processing"
+      ],
+      "score": 0.824
+    },
+    "311274": {
+      "master_id": 422259,
+      "styles": [
+        "Abstract",
+        "Downtempo",
+        "Electronic"
+      ],
+      "labels": [
+        "Laws Of Motion"
+      ],
+      "label_ids": {
+        "601": "Laws Of Motion"
+      },
+      "artists": [
+        "Tom Noble"
+      ],
+      "score": 0.811
+    },
+    "926167": {
+      "master_id": 110939,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Tigerbeat6"
+      ],
+      "label_ids": {
+        "552": "Tigerbeat6"
+      },
+      "artists": [
+        "Cex"
+      ],
+      "score": 0.808
+    },
+    "24106172": {
+      "master_id": null,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Earache Records"
+      ],
+      "label_ids": {
+        "40046": "Earache Records"
+      },
+      "artists": [
+        "Dub War"
+      ],
+      "score": 0.787
     }
   }
 }
