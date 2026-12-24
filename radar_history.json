@@ -1909,6 +1909,79 @@
         "Robert Manos (2)"
       ],
       "score": 0.769
+    },
+    "3297529": {
+      "master_id": 1449681,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Pantunes Music"
+      ],
+      "label_ids": {
+        "8282": "Pantunes Music"
+      },
+      "artists": [
+        "Integrate (2)"
+      ],
+      "score": 0.94
+    },
+    "2094432": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Plain Music"
+      ],
+      "label_ids": {
+        "143416": "Plain Music"
+      },
+      "artists": [
+        "Inner Science"
+      ],
+      "score": 0.893
+    },
+    "2320375": {
+      "master_id": 256014,
+      "styles": [
+        "Abstract",
+        "Downtempo",
+        "Electronic"
+      ],
+      "labels": [
+        "Cup Of Tea Records"
+      ],
+      "label_ids": {
+        "506": "Cup Of Tea Records"
+      },
+      "artists": [
+        "Crustation"
+      ],
+      "score": 0.825
+    },
+    "1653327": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Soup-Disk"
+      ],
+      "label_ids": {
+        "5423": "Soup-Disk"
+      },
+      "artists": [
+        "Inner Science"
+      ],
+      "score": 0.814
     }
   }
 }
