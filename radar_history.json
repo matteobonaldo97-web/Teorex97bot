@@ -1319,6 +1319,77 @@
         "Various"
       ],
       "score": 0.805
+    },
+    "330786": {
+      "master_id": 1827274,
+      "styles": [
+        "Tribal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Truck Musik"
+      ],
+      "label_ids": {
+        "4022": "Truck Musik"
+      },
+      "artists": [
+        "Voiteck"
+      ],
+      "score": 0.923
+    },
+    "92604": {
+      "master_id": 3152388,
+      "styles": [
+        "Tribal",
+        "Tribal House",
+        "Electronic"
+      ],
+      "labels": [
+        "Silver Pearl Records"
+      ],
+      "label_ids": {
+        "2866": "Silver Pearl Records"
+      },
+      "artists": [
+        "Patrick Turner"
+      ],
+      "score": 0.893
+    },
+    "247172": {
+      "master_id": 160399,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Hangman Records"
+      ],
+      "label_ids": {
+        "5982": "Hangman Records"
+      },
+      "artists": [
+        "Delta 12"
+      ],
+      "score": 0.864
+    },
+    "945209": {
+      "master_id": null,
+      "styles": [
+        "Tribal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "L'ADS Records Syndicate"
+      ],
+      "label_ids": {
+        "17058": "L'ADS Records Syndicate"
+      },
+      "artists": [
+        "Deejef"
+      ],
+      "score": 0.852
     }
   }
 }
