@@ -2254,6 +2254,81 @@
         "Short N Curly"
       ],
       "score": 0.823
+    },
+    "66263": {
+      "master_id": 305192,
+      "styles": [
+        "Techno",
+        "Illbient",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Re-load Records"
+      ],
+      "label_ids": {
+        "305": "Re-load Records"
+      },
+      "artists": [
+        "Seal Phüric",
+        "Virtus"
+      ],
+      "score": 0.915
+    },
+    "317993": {
+      "master_id": null,
+      "styles": [
+        "Illbient",
+        "Abstract",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "O-Range"
+      ],
+      "label_ids": {
+        "25617": "O-Range"
+      },
+      "artists": [
+        "Faux Ami"
+      ],
+      "score": 0.88
+    },
+    "16471641": {
+      "master_id": 45061,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Geffen Records"
+      ],
+      "label_ids": {
+        "821": "Geffen Records"
+      },
+      "artists": [
+        "Beck"
+      ],
+      "score": 0.784
+    },
+    "7426348": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Classical"
+      ],
+      "labels": [
+        "FirstCom"
+      ],
+      "label_ids": {
+        "175567": "FirstCom"
+      },
+      "artists": [
+        "Chris Many"
+      ],
+      "score": 0.78
     }
   }
 }
