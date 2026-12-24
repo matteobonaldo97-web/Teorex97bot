@@ -1103,6 +1103,27 @@
         "Headlamp"
       ],
       "score": 0.762
+    },
+    "1485351": {
+      "master_id": 120542,
+      "styles": [
+        "Tribal House",
+        "Tribal",
+        "Latin",
+        "Electronic"
+      ],
+      "labels": [
+        "Mega Records",
+        "Amoc Records"
+      ],
+      "label_ids": {
+        "2061": "Mega Records",
+        "126469": "Amoc Records"
+      },
+      "artists": [
+        "DJ Dero"
+      ],
+      "score": 0.863
     }
   }
 }
