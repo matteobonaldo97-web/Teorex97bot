@@ -1544,6 +1544,84 @@
         "Phantom Patient"
       ],
       "score": 0.803
+    },
+    "653177": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Ambient",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Ano Kato Records"
+      ],
+      "label_ids": {
+        "59875": "Ano Kato Records"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.874
+    },
+    "5907404": {
+      "master_id": 67589,
+      "styles": [
+        "Abstract",
+        "Electro",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Hypnobeat"
+      ],
+      "label_ids": {
+        "1407": "Hypnobeat"
+      },
+      "artists": [
+        "Von Magnet"
+      ],
+      "score": 0.861
+    },
+    "1183779": {
+      "master_id": 55516,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Noise",
+        "Electronic"
+      ],
+      "labels": [
+        "Dradomel"
+      ],
+      "label_ids": {
+        "23640": "Dradomel"
+      },
+      "artists": [
+        "Asmus Tietchens",
+        "Liquidski"
+      ],
+      "score": 0.855
+    },
+    "1212267": {
+      "master_id": 136652,
+      "styles": [
+        "Progressive House",
+        "Tribal",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "WEA"
+      ],
+      "label_ids": {
+        "40396": "WEA"
+      },
+      "artists": [
+        "Ofra Haza"
+      ],
+      "score": 0.85
     }
   }
 }
