@@ -736,6 +736,82 @@
         "Bowery Electric"
       ],
       "score": 0.807
+    },
+    "30185": {
+      "master_id": null,
+      "styles": [
+        "Acid House",
+        "Tribal",
+        "Techno",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Aqua Regia"
+      ],
+      "score": 0.968
+    },
+    "20038": {
+      "master_id": 31024,
+      "styles": [
+        "Abstract",
+        "Experimental",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Irdial Discs"
+      ],
+      "label_ids": {
+        "1220": "Irdial Discs"
+      },
+      "artists": [
+        "Anthony Manning"
+      ],
+      "score": 0.912
+    },
+    "2241118": {
+      "master_id": 125959,
+      "styles": [
+        "House",
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Trax Records"
+      ],
+      "label_ids": {
+        "267": "Trax Records"
+      },
+      "artists": [
+        "Ralphi Rosario"
+      ],
+      "score": 0.893
+    },
+    "527018": {
+      "master_id": 1086185,
+      "styles": [
+        "Breakbeat",
+        "Acid House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Pure Music Records"
+      ],
+      "label_ids": {
+        "19339": "Pure Music Records"
+      },
+      "artists": [
+        "Channel 69"
+      ],
+      "score": 0.871
     }
   }
 }
