@@ -1033,6 +1033,76 @@
         "Effectiveº¹"
       ],
       "score": 0.871
+    },
+    "579029": {
+      "master_id": 3315418,
+      "styles": [
+        "Experimental",
+        "Abstract",
+        "Electronic"
+      ],
+      "labels": [
+        "NS-Com"
+      ],
+      "label_ids": {
+        "23243": "NS-Com"
+      },
+      "artists": [
+        "Hidenobu Ito"
+      ],
+      "score": 0.913
+    },
+    "318265": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electro",
+        "Electronic"
+      ],
+      "labels": [
+        "Sun-Tic Rekkords"
+      ],
+      "label_ids": {
+        "1764587": "Sun-Tic Rekkords"
+      },
+      "artists": [
+        "Dimitri De Perrot"
+      ],
+      "score": 0.782
+    },
+    "4774385": {
+      "master_id": 654296,
+      "styles": [
+        "Breakbeat",
+        "Electronic"
+      ],
+      "labels": [
+        "2 Kool"
+      ],
+      "label_ids": {
+        "1892": "2 Kool"
+      },
+      "artists": [
+        "Solar Plexus (2)"
+      ],
+      "score": 0.766
+    },
+    "2674560": {
+      "master_id": 305119,
+      "styles": [
+        "Breakbeat",
+        "Electronic"
+      ],
+      "labels": [
+        "Next Century Records"
+      ],
+      "label_ids": {
+        "8797": "Next Century Records"
+      },
+      "artists": [
+        "Headlamp"
+      ],
+      "score": 0.762
     }
   }
 }
