@@ -886,6 +886,80 @@
         "Jungle Wonz"
       ],
       "score": 0.816
+    },
+    "7585398": {
+      "master_id": 2977240,
+      "styles": [
+        "Ambient",
+        "Electronic",
+        "Folk, World, & Country",
+        "Stage & Screen"
+      ],
+      "labels": [
+        "Àudiovisuals de Sarrià"
+      ],
+      "label_ids": {
+        "771678": "Àudiovisuals de Sarrià"
+      },
+      "artists": [
+        "Carles Cases"
+      ],
+      "score": 0.827
+    },
+    "1523937": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "術ノ穴"
+      ],
+      "label_ids": {
+        "291462": "術ノ穴"
+      },
+      "artists": [
+        "環Roy",
+        "Fragment (6)"
+      ],
+      "score": 0.801
+    },
+    "8655377": {
+      "master_id": 896873,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Rock",
+        "Pop"
+      ],
+      "labels": [
+        "Minos (2)"
+      ],
+      "label_ids": {
+        "97433": "Minos (2)"
+      },
+      "artists": [
+        "Michalis Rakintzis"
+      ],
+      "score": 0.784
+    },
+    "3050582": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Hip Hop"
+      ],
+      "labels": [
+        "File Records"
+      ],
+      "label_ids": {
+        "3426": "File Records"
+      },
+      "artists": [
+        "Olive Oil"
+      ],
+      "score": 0.763
     }
   }
 }
