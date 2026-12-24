@@ -1467,6 +1467,83 @@
         "Paulo Da Silva"
       ],
       "score": 0.703
+    },
+    "1397101": {
+      "master_id": null,
+      "styles": [
+        "Breakbeat",
+        "Illbient",
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "DNA Kalacta"
+      ],
+      "label_ids": {
+        "119167": "DNA Kalacta"
+      },
+      "artists": [
+        "DJ Baku",
+        "Goth-Trad"
+      ],
+      "score": 0.918
+    },
+    "265965": {
+      "master_id": null,
+      "styles": [
+        "Electro",
+        "Industrial",
+        "Illbient",
+        "Electronic"
+      ],
+      "labels": [
+        "Ego Vacuum"
+      ],
+      "label_ids": {
+        "13510": "Ego Vacuum"
+      },
+      "artists": [
+        "Philipp Quehenberger"
+      ],
+      "score": 0.874
+    },
+    "353599": {
+      "master_id": null,
+      "styles": [
+        "Illbient",
+        "Abstract",
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Fitamin Un"
+      ],
+      "label_ids": {
+        "32159": "Fitamin Un"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.824
+    },
+    "4620709": {
+      "master_id": 3066683,
+      "styles": [
+        "Illbient",
+        "Industrial",
+        "Electronic"
+      ],
+      "labels": [
+        "Entartete Kunst"
+      ],
+      "label_ids": {
+        "115741": "Entartete Kunst"
+      },
+      "artists": [
+        "Phantom Patient"
+      ],
+      "score": 0.803
     }
   }
 }
