@@ -3711,6 +3711,79 @@
         "The Knightmen"
       ],
       "score": 0.802
+    },
+    "3750148": {
+      "master_id": null,
+      "styles": [
+        "Tribal",
+        "Electronic",
+        "Folk, World, & Country",
+        "Latin"
+      ],
+      "labels": [
+        "Etno Beat Records"
+      ],
+      "label_ids": {
+        "187653": "Etno Beat Records"
+      },
+      "artists": [
+        "Yase"
+      ],
+      "score": 0.875
+    },
+    "1492976": {
+      "master_id": 2797313,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Reggae"
+      ],
+      "labels": [
+        "WAU! Mr. Modo Recordings"
+      ],
+      "label_ids": {
+        "370482": "WAU! Mr. Modo Recordings"
+      },
+      "artists": [
+        "Zulu Warriors"
+      ],
+      "score": 0.841
+    },
+    "1947305": {
+      "master_id": 184455,
+      "styles": [
+        "Experimental",
+        "Electronic"
+      ],
+      "labels": [
+        "Unxplored Beats"
+      ],
+      "label_ids": {
+        "4587": "Unxplored Beats"
+      },
+      "artists": [
+        "Kruton"
+      ],
+      "score": 0.823
+    },
+    "3457402": {
+      "master_id": 103479,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Reggae",
+        "Pop"
+      ],
+      "labels": [
+        "Jive"
+      ],
+      "label_ids": {
+        "2186": "Jive"
+      },
+      "artists": [
+        "Wee Papa Girl Rappers"
+      ],
+      "score": 0.822
     }
   }
 }
