@@ -2903,6 +2903,83 @@
         "L Universe"
       ],
       "score": 0.803
+    },
+    "1175824": {
+      "master_id": 18047,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Disko B"
+      ],
+      "label_ids": {
+        "148": "Disko B"
+      },
+      "artists": [
+        "Robert Görl"
+      ],
+      "score": 0.933
+    },
+    "721859": {
+      "master_id": null,
+      "styles": [
+        "Experimental",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "G3G Records"
+      ],
+      "label_ids": {
+        "32348": "G3G Records"
+      },
+      "artists": [
+        "Pierre Bastien",
+        "Mecanium"
+      ],
+      "score": 0.826
+    },
+    "187190": {
+      "master_id": null,
+      "styles": [
+        "Drone",
+        "Minimal",
+        "Electronic",
+        "Non-Music"
+      ],
+      "labels": [
+        "Stomach Ache Records"
+      ],
+      "label_ids": {
+        "9985": "Stomach Ache Records"
+      },
+      "artists": [
+        "Andrew Smith (2)"
+      ],
+      "score": 0.817
+    },
+    "2058971": {
+      "master_id": 209860,
+      "styles": [
+        "Krautrock",
+        "Avantgarde",
+        "Minimal",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Table Of The Elements"
+      ],
+      "label_ids": {
+        "12701": "Table Of The Elements"
+      },
+      "artists": [
+        "Tony Conrad",
+        "Faust"
+      ],
+      "score": 0.812
     }
   }
 }
