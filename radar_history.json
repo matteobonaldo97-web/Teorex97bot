@@ -3130,6 +3130,81 @@
         "Kuriaki"
       ],
       "score": 0.786
+    },
+    "341317": {
+      "master_id": 43304,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "New Electronica",
+        "New Electronica",
+        "New Electronica",
+        "New Electronica"
+      ],
+      "label_ids": {
+        "875": "New Electronica"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.915
+    },
+    "5910499": {
+      "master_id": 219726,
+      "styles": [
+        "House",
+        "Progressive House",
+        "Electronic"
+      ],
+      "labels": [
+        "Intercord"
+      ],
+      "label_ids": {
+        "71234": "Intercord"
+      },
+      "artists": [
+        "Precinct 13 (2)"
+      ],
+      "score": 0.9
+    },
+    "3729432": {
+      "master_id": 75304,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Deviant Records"
+      ],
+      "label_ids": {
+        "753": "Deviant Records"
+      },
+      "artists": [
+        "Pentatonik"
+      ],
+      "score": 0.871
+    },
+    "1429387": {
+      "master_id": 29162,
+      "styles": [
+        "House",
+        "Progressive House",
+        "Electronic"
+      ],
+      "labels": [
+        "Not On Label"
+      ],
+      "label_ids": {
+        "1818": "Not On Label"
+      },
+      "artists": [
+        "Sunkings"
+      ],
+      "score": 0.848
     }
   }
 }
