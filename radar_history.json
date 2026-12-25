@@ -2830,6 +2830,79 @@
         "Nine Yards Orchestra"
       ],
       "score": 0.832
+    },
+    "160875": {
+      "master_id": 1315591,
+      "styles": [
+        "Acid House",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "A.T.T.I.T.U.D.E."
+      ],
+      "label_ids": {
+        "15132": "A.T.T.I.T.U.D.E."
+      },
+      "artists": [
+        "DJ Assassin"
+      ],
+      "score": 0.893
+    },
+    "5346117": {
+      "master_id": 13294,
+      "styles": [
+        "Acid House",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "ZYX Music"
+      ],
+      "label_ids": {
+        "561": "ZYX Music"
+      },
+      "artists": [
+        "DJ Sneak",
+        "Armand Van Helden"
+      ],
+      "score": 0.86
+    },
+    "102196": {
+      "master_id": 853172,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "sur (Spanish Underground Recordings)"
+      ],
+      "label_ids": {
+        "1417655": "sur (Spanish Underground Recordings)"
+      },
+      "artists": [
+        "The Flu"
+      ],
+      "score": 0.831
+    },
+    "496628": {
+      "master_id": 584822,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Hyde Out Productions"
+      ],
+      "label_ids": {
+        "30597": "Hyde Out Productions"
+      },
+      "artists": [
+        "Nujabes",
+        "L Universe"
+      ],
+      "score": 0.803
     }
   }
 }
