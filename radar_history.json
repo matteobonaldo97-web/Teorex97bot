@@ -3929,6 +3929,78 @@
       ],
       "score": 0.8,
       "sent_at": "2026-12-25T18:39:33.349314+00:00"
+    },
+    "1801016": {
+      "master_id": 126918,
+      "styles": [
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Chill"
+      ],
+      "label_ids": {
+        "3894": "Chill"
+      },
+      "artists": [
+        "Return Of The Living Acid"
+      ],
+      "score": 0.805,
+      "sent_at": "2026-12-25T19:35:34.774083+00:00"
+    },
+    "3212021": {
+      "master_id": 521839,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Tic Tac Toe Records"
+      ],
+      "label_ids": {
+        "24795": "Tic Tac Toe Records"
+      },
+      "artists": [
+        "Hansen & DJ Daniel"
+      ],
+      "score": 0.769,
+      "sent_at": "2026-12-25T19:35:34.774083+00:00"
+    },
+    "4121012": {
+      "master_id": 502815,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Musique Risquée"
+      ],
+      "label_ids": {
+        "16661": "Musique Risquée"
+      },
+      "artists": [
+        "Bruno Pronsato"
+      ],
+      "score": 0.769,
+      "sent_at": "2026-12-25T19:35:34.774083+00:00"
+    },
+    "2136314": {
+      "master_id": 225204,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Dirt Crew Recordings"
+      ],
+      "label_ids": {
+        "31242": "Dirt Crew Recordings"
+      },
+      "artists": [
+        "Holmar Filipsson"
+      ],
+      "score": 0.762,
+      "sent_at": "2026-12-25T19:35:34.774083+00:00"
     }
   }
 }
