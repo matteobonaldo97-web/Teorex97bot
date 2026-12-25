@@ -3054,6 +3054,82 @@
         "The Reese Project"
       ],
       "score": 0.805
+    },
+    "4985924": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Tech House",
+        "House",
+        "Electronic",
+        "Pop"
+      ],
+      "labels": [
+        "Sono-Rodven"
+      ],
+      "label_ids": {
+        "96330": "Sono-Rodven"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.837
+    },
+    "3750781": {
+      "master_id": null,
+      "styles": [
+        "Tribal",
+        "Electronic",
+        "Latin",
+        "Folk, World, & Country"
+      ],
+      "labels": [
+        "Tribal Attack Records"
+      ],
+      "label_ids": {
+        "239133": "Tribal Attack Records"
+      },
+      "artists": [
+        "Yase",
+        "La Bomba"
+      ],
+      "score": 0.826
+    },
+    "6616860": {
+      "master_id": null,
+      "styles": [
+        "Tribal",
+        "Electronic",
+        "Folk, World, & Country"
+      ],
+      "labels": [
+        "Apartment 22"
+      ],
+      "label_ids": {
+        "9826": "Apartment 22"
+      },
+      "artists": [
+        "MoMo (5)"
+      ],
+      "score": 0.807
+    },
+    "1548220": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "IDM",
+        "Electronic"
+      ],
+      "labels": [
+        "Imperial Recordings (4)"
+      ],
+      "label_ids": {
+        "236053": "Imperial Recordings (4)"
+      },
+      "artists": [
+        "Kuriaki"
+      ],
+      "score": 0.786
     }
   }
 }
