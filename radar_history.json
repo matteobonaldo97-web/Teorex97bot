@@ -3639,6 +3639,78 @@
         "Ozomatli"
       ],
       "score": 0.777
+    },
+    "3275109": {
+      "master_id": null,
+      "styles": [
+        "House",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Showcase Sounds"
+      ],
+      "label_ids": {
+        "322626": "Showcase Sounds"
+      },
+      "artists": [
+        "In-Sync (6)"
+      ],
+      "score": 0.87
+    },
+    "498378": {
+      "master_id": 415469,
+      "styles": [
+        "Minimal",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Estúdio Eldorado"
+      ],
+      "label_ids": {
+        "44656": "Estúdio Eldorado"
+      },
+      "artists": [
+        "Steve Roach"
+      ],
+      "score": 0.815
+    },
+    "199457": {
+      "master_id": null,
+      "styles": [
+        "House",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Smokin Beats"
+      ],
+      "label_ids": {
+        "4621": "Smokin Beats"
+      },
+      "artists": [
+        "Parkside"
+      ],
+      "score": 0.81
+    },
+    "3438365": {
+      "master_id": 559466,
+      "styles": [
+        "House",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Strictly Rhythm"
+      ],
+      "label_ids": {
+        "609": "Strictly Rhythm"
+      },
+      "artists": [
+        "The Knightmen"
+      ],
+      "score": 0.802
     }
   }
 }
