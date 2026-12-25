@@ -3277,6 +3277,76 @@
         "Be&See"
       ],
       "score": 0.813
+    },
+    "294335": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Hör Zu!"
+      ],
+      "label_ids": {
+        "1705200": "Hör Zu!"
+      },
+      "artists": [
+        "Derek Michael"
+      ],
+      "score": 0.844
+    },
+    "669628": {
+      "master_id": 123767,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Matrix Records (15)"
+      ],
+      "label_ids": {
+        "3180473": "Matrix Records (15)"
+      },
+      "artists": [
+        "Mon a Q"
+      ],
+      "score": 0.843
+    },
+    "2108440": {
+      "master_id": 994402,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Reggae"
+      ],
+      "labels": [
+        "Blakamix"
+      ],
+      "label_ids": {
+        "25523": "Blakamix"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.83
+    },
+    "771423": {
+      "master_id": null,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Hoodwink Records"
+      ],
+      "label_ids": {
+        "3445": "Hoodwink Records"
+      },
+      "artists": [
+        "DJ Xtravagant"
+      ],
+      "score": 0.829
     }
   }
 }
