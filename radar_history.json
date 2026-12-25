@@ -2613,6 +2613,74 @@
         "Moyunijumo"
       ],
       "score": 0.761
+    },
+    "722593": {
+      "master_id": 305041,
+      "styles": [
+        "Dub",
+        "Electronic"
+      ],
+      "labels": [
+        "Universal Egg"
+      ],
+      "label_ids": {
+        "1721": "Universal Egg"
+      },
+      "artists": [
+        "Vibronics"
+      ],
+      "score": 0.788
+    },
+    "1791966": {
+      "master_id": 245751,
+      "styles": [
+        "Progressive House",
+        "Electronic"
+      ],
+      "labels": [
+        "Mashtronic Records"
+      ],
+      "label_ids": {
+        "64202": "Mashtronic Records"
+      },
+      "artists": [
+        "Nick Muir"
+      ],
+      "score": 0.775
+    },
+    "847884": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Heavy Tapes"
+      ],
+      "label_ids": {
+        "49907": "Heavy Tapes"
+      },
+      "artists": [
+        "Zaïmph"
+      ],
+      "score": 0.707
+    },
+    "4002717": {
+      "master_id": 736589,
+      "styles": [
+        "Dub",
+        "Reggae"
+      ],
+      "labels": [
+        "Dubhead"
+      ],
+      "label_ids": {
+        "8086": "Dubhead"
+      },
+      "artists": [
+        "Hydroponics"
+      ],
+      "score": 0.649
     }
   }
 }
