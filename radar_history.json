@@ -4001,6 +4001,81 @@
       ],
       "score": 0.762,
       "sent_at": "2026-12-25T19:35:34.774083+00:00"
+    },
+    "1572314": {
+      "master_id": 117061,
+      "styles": [
+        "House",
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Dam Mad Music"
+      ],
+      "label_ids": {
+        "11779": "Dam Mad Music"
+      },
+      "artists": [
+        "Cantor & Moses"
+      ],
+      "score": 0.855,
+      "sent_at": "2026-12-25T20:27:47.669507+00:00"
+    },
+    "10503436": {
+      "master_id": 137147,
+      "styles": [
+        "House",
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Kickin Records"
+      ],
+      "label_ids": {
+        "628": "Kickin Records"
+      },
+      "artists": [
+        "Firefly",
+        "Ursula Rucker"
+      ],
+      "score": 0.841,
+      "sent_at": "2026-12-25T20:27:47.669507+00:00"
+    },
+    "1515317": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Matrix (6)"
+      ],
+      "label_ids": {
+        "290300": "Matrix (6)"
+      },
+      "artists": [
+        "Shawn Rudiman"
+      ],
+      "score": 0.824,
+      "sent_at": "2026-12-25T20:27:47.669507+00:00"
+    },
+    "200300": {
+      "master_id": 167229,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Cheetah Records"
+      ],
+      "label_ids": {
+        "8783": "Cheetah Records"
+      },
+      "artists": [
+        "Radioactive Goldfish"
+      ],
+      "score": 0.781,
+      "sent_at": "2026-12-25T20:27:47.669507+00:00"
     }
   }
 }
