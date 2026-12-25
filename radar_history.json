@@ -2681,6 +2681,78 @@
         "Hydroponics"
       ],
       "score": 0.649
+    },
+    "1146892": {
+      "master_id": 184916,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Reggae"
+      ],
+      "labels": [
+        "Hansome Records"
+      ],
+      "label_ids": {
+        "8261": "Hansome Records"
+      },
+      "artists": [
+        "Bud Alzir"
+      ],
+      "score": 0.81
+    },
+    "25909": {
+      "master_id": 752627,
+      "styles": [
+        "Tech House",
+        "Electronic"
+      ],
+      "labels": [
+        "Plastic City America"
+      ],
+      "label_ids": {
+        "216": "Plastic City America"
+      },
+      "artists": [
+        "Random Method"
+      ],
+      "score": 0.788
+    },
+    "736781": {
+      "master_id": null,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Lost My Dog"
+      ],
+      "label_ids": {
+        "39519": "Lost My Dog"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.76
+    },
+    "1835852": {
+      "master_id": 153130,
+      "styles": [
+        "Progressive House",
+        "Electronic"
+      ],
+      "labels": [
+        "Facto",
+        "BMG France"
+      ],
+      "label_ids": {
+        "1328143": "Facto",
+        "47929": "BMG France"
+      },
+      "artists": [
+        "B.P.T.",
+        "DM Binxter"
+      ],
+      "score": 0.759
     }
   }
 }
