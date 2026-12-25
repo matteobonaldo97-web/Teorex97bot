@@ -3854,6 +3854,81 @@
         "Theory (2)"
       ],
       "score": 0.715
+    },
+    "3782391": {
+      "master_id": 131782,
+      "styles": [
+        "House",
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Jack Pot Records"
+      ],
+      "label_ids": {
+        "12848": "Jack Pot Records"
+      },
+      "artists": [
+        "DSK"
+      ],
+      "score": 0.866,
+      "sent_at": "2026-12-25T18:39:33.349314+00:00"
+    },
+    "13068119": {
+      "master_id": 1489610,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Not On Label"
+      ],
+      "label_ids": {
+        "1818": "Not On Label"
+      },
+      "artists": [
+        "Moon Madness"
+      ],
+      "score": 0.821,
+      "sent_at": "2026-12-25T18:39:33.349314+00:00"
+    },
+    "3856523": {
+      "master_id": 7528,
+      "styles": [
+        "Breakbeat",
+        "Electronic"
+      ],
+      "labels": [
+        "Cupido Disque"
+      ],
+      "label_ids": {
+        "14917": "Cupido Disque"
+      },
+      "artists": [
+        "New Class A"
+      ],
+      "score": 0.802,
+      "sent_at": "2026-12-25T18:39:33.349314+00:00"
+    },
+    "1914916": {
+      "master_id": 34486,
+      "styles": [
+        "Experimental",
+        "Pop"
+      ],
+      "labels": [
+        "Mother Records",
+        "PolyGram"
+      ],
+      "label_ids": {
+        "3103": "Mother Records",
+        "8742": "PolyGram"
+      },
+      "artists": [
+        "Björk"
+      ],
+      "score": 0.8,
+      "sent_at": "2026-12-25T18:39:33.349314+00:00"
     }
   }
 }
