@@ -3784,6 +3784,76 @@
         "Wee Papa Girl Rappers"
       ],
       "score": 0.822
+    },
+    "1311441": {
+      "master_id": null,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Ruffcut USA"
+      ],
+      "label_ids": {
+        "96193": "Ruffcut USA"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.796
+    },
+    "531073": {
+      "master_id": 1737206,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Electric Kingdom (US)"
+      ],
+      "label_ids": {
+        "49112": "Electric Kingdom (US)"
+      },
+      "artists": [
+        "Tipper",
+        "Freq Nasty",
+        "DJ Dee Kline"
+      ],
+      "score": 0.739
+    },
+    "1040741": {
+      "master_id": null,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Painted Puppy Productions"
+      ],
+      "label_ids": {
+        "8550": "Painted Puppy Productions"
+      },
+      "artists": [
+        "DJ Brad Smith"
+      ],
+      "score": 0.722
+    },
+    "584580": {
+      "master_id": null,
+      "styles": [
+        "Breaks",
+        "Electronic"
+      ],
+      "labels": [
+        "Theory"
+      ],
+      "label_ids": {
+        "34293": "Theory"
+      },
+      "artists": [
+        "Theory (2)"
+      ],
+      "score": 0.715
     }
   }
 }
