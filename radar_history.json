@@ -2476,6 +2476,74 @@
         "Tannenhof"
       ],
       "score": 0.745
+    },
+    "121204": {
+      "master_id": 45611,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Cohiba Records"
+      ],
+      "label_ids": {
+        "13639": "Cohiba Records"
+      },
+      "artists": [
+        "U96"
+      ],
+      "score": 0.829
+    },
+    "595575": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Sphere Records (2)"
+      ],
+      "label_ids": {
+        "54949": "Sphere Records (2)"
+      },
+      "artists": [
+        "D-Tune (2)"
+      ],
+      "score": 0.822
+    },
+    "377007": {
+      "master_id": 34349,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Low Spirit Recordings"
+      ],
+      "label_ids": {
+        "1382": "Low Spirit Recordings"
+      },
+      "artists": [
+        "Marusha"
+      ],
+      "score": 0.808
+    },
+    "1452371": {
+      "master_id": 80706,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "BITE Records"
+      ],
+      "label_ids": {
+        "3091": "BITE Records"
+      },
+      "artists": [
+        "Baby Ford"
+      ],
+      "score": 0.796
     }
   }
 }
