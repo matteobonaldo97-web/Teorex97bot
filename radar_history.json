@@ -3347,6 +3347,81 @@
         "DJ Xtravagant"
       ],
       "score": 0.829
+    },
+    "4122771": {
+      "master_id": 83627,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Sähkö Recordings"
+      ],
+      "label_ids": {
+        "985": "Sähkö Recordings"
+      },
+      "artists": [
+        "Mike Ink"
+      ],
+      "score": 0.933
+    },
+    "1086105": {
+      "master_id": 75329,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Disko B"
+      ],
+      "label_ids": {
+        "148": "Disko B"
+      },
+      "artists": [
+        "Robert Görl"
+      ],
+      "score": 0.919
+    },
+    "3572208": {
+      "master_id": 120609,
+      "styles": [
+        "House",
+        "Jungle",
+        "Electronic"
+      ],
+      "labels": [
+        "Logic Records",
+        "Logic Records",
+        "Beyond (3)"
+      ],
+      "label_ids": {
+        "930": "Logic Records",
+        "926736": "Beyond (3)"
+      },
+      "artists": [
+        "Blondie"
+      ],
+      "score": 0.867
+    },
+    "395480": {
+      "master_id": 1259502,
+      "styles": [
+        "Acid",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Pod England"
+      ],
+      "label_ids": {
+        "1763734": "Pod England"
+      },
+      "artists": [
+        "Sideral (2)"
+      ],
+      "score": 0.864
     }
   }
 }
