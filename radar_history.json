@@ -2980,6 +2980,80 @@
         "Faust"
       ],
       "score": 0.812
+    },
+    "967525": {
+      "master_id": 161673,
+      "styles": [
+        "House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Strictly Rhythm"
+      ],
+      "label_ids": {
+        "609": "Strictly Rhythm"
+      },
+      "artists": [
+        "Caucasian Boy"
+      ],
+      "score": 0.901
+    },
+    "17089374": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Electroacoustic",
+        "Minimal",
+        "Electronic",
+        "Pop"
+      ],
+      "labels": [
+        "Solid Pleasure"
+      ],
+      "label_ids": {
+        "14235": "Solid Pleasure"
+      },
+      "artists": [
+        "Lbinhurux Eeee"
+      ],
+      "score": 0.865
+    },
+    "988496": {
+      "master_id": null,
+      "styles": [
+        "Acid House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "RZ Records"
+      ],
+      "label_ids": {
+        "17313": "RZ Records"
+      },
+      "artists": [
+        "Dadableep"
+      ],
+      "score": 0.848
+    },
+    "41756": {
+      "master_id": 93649,
+      "styles": [
+        "House",
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Club Tools"
+      ],
+      "label_ids": {
+        "1948": "Club Tools"
+      },
+      "artists": [
+        "The Reese Project"
+      ],
+      "score": 0.805
     }
   }
 }
