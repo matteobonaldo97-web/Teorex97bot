@@ -3494,6 +3494,80 @@
         "Eric Clapton"
       ],
       "score": 0.737
+    },
+    "1783318": {
+      "master_id": 47719,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Rock",
+        "Pop"
+      ],
+      "labels": [
+        "Sire",
+        "Warner Bros. Records"
+      ],
+      "label_ids": {
+        "27031": "Sire",
+        "1000": "Warner Bros. Records"
+      },
+      "artists": [
+        "Underworld"
+      ],
+      "score": 0.836
+    },
+    "954955": {
+      "master_id": 199919,
+      "styles": [
+        "Tribal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Gecko"
+      ],
+      "label_ids": {
+        "88284": "Gecko"
+      },
+      "artists": [
+        "Gecko"
+      ],
+      "score": 0.823
+    },
+    "1089145": {
+      "master_id": 1941,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Harmonie Park"
+      ],
+      "label_ids": {
+        "1331": "Harmonie Park"
+      },
+      "artists": [
+        "Theo Parrish"
+      ],
+      "score": 0.81
+    },
+    "1970892": {
+      "master_id": null,
+      "styles": [
+        "Dub",
+        "Electronic",
+        "Reggae"
+      ],
+      "labels": [
+        "Dubmission Records"
+      ],
+      "label_ids": {
+        "6576": "Dubmission Records"
+      },
+      "artists": [
+        "Etherealities"
+      ],
+      "score": 0.809
     }
   }
 }
