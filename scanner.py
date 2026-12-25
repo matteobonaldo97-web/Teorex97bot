@@ -4,6 +4,7 @@ import os
 import random
 import re
 import time
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote_plus
 import requests
 
@@ -14,7 +15,7 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 BASE_URL = "https://api.discogs.com"
 HEADERS = {
     "Authorization": f"Discogs token={DISCOGS_TOKEN}",
-    "User-Agent": "PersonalDiggingRadar/3.0 +https://github.com",
+    "User-Agent": "PersonalDiggingRadar/3.1 +https://github.com",
 }
 
 HISTORY_FILE = "radar_history.json"
@@ -185,7 +186,6 @@ def build_seed_profile(seed_ids: list[int]) -> dict:
 
 
 def build_proposal_feedback(history: dict, wanted_rids: set[int], wanted_mids: set[int]) -> dict:
-    """Impara SOLO dai dischi proposti dal bot che sono (o non sono) finiti in Wantlist."""
     proposals = history.get("proposals") or {}
     pos_styles: dict[str, int] = {}
     neg_styles: dict[str, int] = {}
@@ -241,6 +241,25 @@ def build_proposal_feedback(history: dict, wanted_rids: set[int], wanted_mids: s
         "pos_artists": pos_artists,
         "neg_artists": neg_artists,
     }
+
+
+def count_alerts_last_24h(history: dict, now_utc: datetime) -> int:
+    cutoff = now_utc - timedelta(hours=24)
+    proposals = history.get("proposals") or {}
+    count = 0
+    for entry in proposals.values():
+        ts = entry.get("sent_at")
+        if not ts:
+            continue
+        try:
+            dt = datetime.fromisoformat(ts)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if dt >= cutoff:
+                count += 1
+        except ValueError:
+            continue
+    return count
 
 
 def is_best_deal(lowest_price, cfg: dict) -> bool:
@@ -319,14 +338,12 @@ def compute_taste_score(release_detail: dict, seed_profile: dict, feedback: dict
 
     score = 0.45
 
-    # Affinità con gli stili delle reference iniziali
     if seed_styles and rel_styles:
         max_s = max(seed_styles.values())
         hits = sum(seed_styles.get(s, 0) for s in rel_styles)
         if hits > 0:
             score += min(0.25, (hits / max(max_s * 1.5, 1.0)) * 0.25)
 
-    # Rinforzo da proposte del bot salvate in Wantlist
     pos_s = feedback.get("pos_styles") or {}
     pos_l = feedback.get("pos_labels") or {}
     pos_a = feedback.get("pos_artists") or {}
@@ -337,7 +354,6 @@ def compute_taste_score(release_detail: dict, seed_profile: dict, feedback: dict
     if any(a in pos_a for a in rel_artists):
         score += 0.15
 
-    # Penalità lieve se stile/label/artista sono stati ripetutamente ignorati tra le proposte del bot
     neg_s = feedback.get("neg_styles") or {}
     neg_l = feedback.get("neg_labels") or {}
     if feedback.get("ignored_count", 0) >= 15:
@@ -348,7 +364,6 @@ def compute_taste_score(release_detail: dict, seed_profile: dict, feedback: dict
             if neg_l.get(l, 0) >= 5 and l not in pos_l and l not in seed_labels:
                 score -= 0.10
 
-    # Leggero bonus per label/artisti nuovi non ancora visti nei seed
     if rel_labels and not (set(rel_labels) & seed_labels) and not (set(rel_labels) & set(pos_l.keys())):
         score += 0.05
     if rel_artists and not (set(rel_artists) & seed_artists) and not (set(rel_artists) & set(pos_a.keys())):
@@ -441,7 +456,7 @@ def passes_hard_filters(
     is_seed_match = bool((rel_labels & seed_labels) or (set(art_names) & seed_artists))
 
     scarcity = cfg.get("scarcity", {})
-    max_have = int(scarcity.get("max_have", 250))
+    max_have = int(scarcity.get("max_have", 200))
     min_surplus = int(scarcity.get("min_want_above_have", 0))
     min_ratio = float(scarcity.get("min_want_have_ratio", 0.9))
     ultra_rare_max_have = int(scarcity.get("ultra_rare_max_have", 40))
@@ -452,9 +467,11 @@ def passes_hard_filters(
     if year and not (y_min - 2 <= year <= y_max + 2):
         return False
 
+    # Nessuna release proposta può superare i 200 Have
+    if have > max_have:
+        return False
+
     if not is_seed_match:
-        if have > max_have:
-            return False
         if (want - have) < min_surplus:
             return False
         ratio = (want / have) if have > 0 else float(want)
@@ -533,6 +550,15 @@ def main():
     history = load_json(HISTORY_FILE, {"proposals": {}})
     proposals = history.setdefault("proposals", {})
 
+    now_utc = datetime.now(timezone.utc)
+    max_daily = int(cfg.get("max_alerts_per_day", 15))
+    sent_24h = count_alerts_last_24h(history, now_utc)
+    remaining_daily = max(0, max_daily - sent_24h)
+    if remaining_daily == 0:
+        save_json(SEEN_FILE, sorted(seen))
+        save_json(HISTORY_FILE, history)
+        return
+
     wanted_rids, wanted_mids = fetch_wantlist_ids_and_masters(cfg)
     feedback = build_proposal_feedback(history, wanted_rids, wanted_mids)
 
@@ -541,7 +567,6 @@ def main():
     seed_ids = resolve_seed_release_ids(raw_seed_ids, master_ids)
     seed_profile = build_seed_profile(seed_ids)
 
-    # Stili attivi: se config.styles è vuoto, usa SOLO gli stili dei seed + quelli salvati in wantlist tra le proposte del bot
     configured_styles = [s for s in (cfg.get("styles") or []) if s]
     seed_styles = list((seed_profile.get("style_counts") or {}).keys())
     liked_styles = list((feedback.get("pos_styles") or {}).keys())
@@ -567,7 +592,6 @@ def main():
             if x and int(x) not in seen and int(x) not in candidate_ids:
                 candidate_ids.append(int(x))
 
-    # 1. Artisti delle reference iniziali
     seed_artist_ids = list((seed_profile.get("artists") or {}).keys())
     random.shuffle(seed_artist_ids)
     for aid in seed_artist_ids[:seed_artist_q]:
@@ -581,7 +605,6 @@ def main():
         except Exception:
             continue
 
-    # 2. Label delle reference iniziali
     seed_label_ids = list((seed_profile.get("labels") or {}).keys())
     random.shuffle(seed_label_ids)
     for lid in seed_label_ids[:seed_label_q]:
@@ -592,7 +615,6 @@ def main():
         except Exception:
             continue
 
-    # 3. Label delle proposte del bot che hai messo in Wantlist
     liked_label_ids = list((feedback.get("pos_label_ids") or {}).keys())
     random.shuffle(liked_label_ids)
     for lid in liked_label_ids[:liked_label_q]:
@@ -603,7 +625,6 @@ def main():
         except Exception:
             continue
 
-    # 4. Ricerche incrociate su stili attivi (ibridi)
     if len(active_styles_list) >= 2 and combo_q > 0:
         for _ in range(combo_q):
             s1, s2 = random.sample(active_styles_list, 2)
@@ -622,7 +643,6 @@ def main():
             except Exception:
                 continue
 
-    # 5. Ricerche su singoli stili attivi (pesando quelli salvati in Wantlist tra le proposte)
     weighted = active_styles_list[:]
     for s, c in (feedback.get("pos_styles") or {}).items():
         if s in active_styles:
@@ -649,7 +669,7 @@ def main():
 
     session_keys: set[str] = set()
     scored_hits = []
-    max_alerts = int(cfg.get("max_alerts_per_run", 4))
+    max_alerts = min(int(cfg.get("max_alerts_per_run", 4)), remaining_daily)
     min_score = float(cfg.get("min_alert_score", 0.44))
 
     for rid in candidate_ids:
@@ -693,6 +713,7 @@ def main():
             },
             "artists": art_names,
             "score": score,
+            "sent_at": now_utc.isoformat(),
         }
 
         if key != "::":
