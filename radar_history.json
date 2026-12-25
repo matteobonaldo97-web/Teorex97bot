@@ -3205,6 +3205,78 @@
         "Sunkings"
       ],
       "score": 0.848
+    },
+    "457114": {
+      "master_id": null,
+      "styles": [
+        "Abstract",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Braincandy"
+      ],
+      "label_ids": {
+        "8041": "Braincandy"
+      },
+      "artists": [
+        "Direction Indicator"
+      ],
+      "score": 0.94
+    },
+    "1716642": {
+      "master_id": 416286,
+      "styles": [
+        "Experimental",
+        "Electronic",
+        "Hip Hop"
+      ],
+      "labels": [
+        "Third Earth Music"
+      ],
+      "label_ids": {
+        "14495": "Third Earth Music"
+      },
+      "artists": [
+        "The Sound Defects"
+      ],
+      "score": 0.871
+    },
+    "110780": {
+      "master_id": 57264,
+      "styles": [
+        "Abstract",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "KK Traxx"
+      ],
+      "label_ids": {
+        "1640": "KK Traxx"
+      },
+      "artists": [
+        "Ra-X"
+      ],
+      "score": 0.84
+    },
+    "1572841": {
+      "master_id": null,
+      "styles": [
+        "Breakbeat",
+        "Abstract",
+        "Electronic"
+      ],
+      "labels": [
+        "X-Tra Records"
+      ],
+      "label_ids": {
+        "65330": "X-Tra Records"
+      },
+      "artists": [
+        "Be&See"
+      ],
+      "score": 0.813
     }
   }
 }
