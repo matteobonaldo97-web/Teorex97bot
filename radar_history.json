@@ -3422,6 +3422,78 @@
         "Sideral (2)"
       ],
       "score": 0.864
+    },
+    "1299674": {
+      "master_id": null,
+      "styles": [
+        "Acid House",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Catalyst Recordings"
+      ],
+      "label_ids": {
+        "1119": "Catalyst Recordings"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.847
+    },
+    "1652704": {
+      "master_id": 68639,
+      "styles": [
+        "Abstract",
+        "Electronic",
+        "Non-Music"
+      ],
+      "labels": [
+        "Distinct'ive Records"
+      ],
+      "label_ids": {
+        "767": "Distinct'ive Records"
+      },
+      "artists": [
+        "Chris Coco",
+        "Peter Green (2)"
+      ],
+      "score": 0.805
+    },
+    "25421989": {
+      "master_id": 1022924,
+      "styles": [
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Brique Rouge"
+      ],
+      "label_ids": {
+        "439": "Brique Rouge"
+      },
+      "artists": [
+        "Phil Weeks"
+      ],
+      "score": 0.746
+    },
+    "4030539": {
+      "master_id": 281431,
+      "styles": [
+        "Acid House",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Duck Records (2)"
+      ],
+      "label_ids": {
+        "152773": "Duck Records (2)"
+      },
+      "artists": [
+        "Eric Clapton"
+      ],
+      "score": 0.737
     }
   }
 }
