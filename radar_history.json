@@ -3568,6 +3568,77 @@
         "Etherealities"
       ],
       "score": 0.809
+    },
+    "5469081": {
+      "master_id": 5650,
+      "styles": [
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Trax Records"
+      ],
+      "label_ids": {
+        "267": "Trax Records"
+      },
+      "artists": [
+        "Mr. Lee"
+      ],
+      "score": 0.825
+    },
+    "656388": {
+      "master_id": 20231,
+      "styles": [
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Not On Label"
+      ],
+      "label_ids": {
+        "1818": "Not On Label"
+      },
+      "artists": [
+        "Charles B"
+      ],
+      "score": 0.816
+    },
+    "912237": {
+      "master_id": 18303,
+      "styles": [
+        "Acid House",
+        "Electronic",
+        "Children's"
+      ],
+      "labels": [
+        "Tin Toy"
+      ],
+      "label_ids": {
+        "30660": "Tin Toy"
+      },
+      "artists": [
+        "Psychic TV"
+      ],
+      "score": 0.791
+    },
+    "1512004": {
+      "master_id": 51542,
+      "styles": [
+        "Breakbeat",
+        "Electronic",
+        "Hip Hop",
+        "Latin"
+      ],
+      "labels": [
+        "Almo Sounds"
+      ],
+      "label_ids": {
+        "6394": "Almo Sounds"
+      },
+      "artists": [
+        "Ozomatli"
+      ],
+      "score": 0.777
     }
   }
 }
