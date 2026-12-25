@@ -16,7 +16,7 @@
     "Italo Dance"
   ],
   "scarcity": {
-    "max_have": 250,
+    "max_have": 200,
     "min_want_above_have": 0,
     "target_want_surplus": 100,
     "min_want_have_ratio": 0.9,
@@ -69,12 +69,21 @@
   },
   "min_alert_score": 0.44,
   "max_alerts_per_run": 4,
+  "max_alerts_per_day": 15,
   "seed_release_ids": [
-    148465, 173725, 52048, 1229296, 730708, 769461,
-    452995, 282395, 1959305, 1210610, 19148953, 129963,
-    6632671, 13738496, 3965992
+    148465,
+    173725,
+    52048,
+    1229296,
+    730708,
+    769461,
+    452995,
+    282395,
+    1959305,
+    1210610,
+    19148953,
+    129963,
+    6632671
   ],
-  "seed_master_ids": [
-    62460
-  ]
+  "seed_master_ids": []
 }
