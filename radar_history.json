@@ -4365,6 +4365,64 @@
       ],
       "score": 0.803,
       "sent_at": "2026-12-26T20:58:29.864684+00:00"
+    },
+    "325156": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "HiPass"
+      ],
+      "label_ids": {
+        "6356": "HiPass"
+      },
+      "artists": [
+        "Dave Olson & Scott Radke",
+        "Bobaflux"
+      ],
+      "score": 0.929,
+      "sent_at": "2026-12-26T21:26:44.863692+00:00"
+    },
+    "119745": {
+      "master_id": 103853,
+      "styles": [
+        "Progressive House",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "BITE Records"
+      ],
+      "label_ids": {
+        "3091": "BITE Records"
+      },
+      "artists": [
+        "Brothers Love Dubs"
+      ],
+      "score": 0.833,
+      "sent_at": "2026-12-26T21:26:44.863692+00:00"
+    },
+    "1955268": {
+      "master_id": 22318,
+      "styles": [
+        "Experimental",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "EMI"
+      ],
+      "label_ids": {
+        "26126": "EMI"
+      },
+      "artists": [
+        "David Bowie"
+      ],
+      "score": 0.767,
+      "sent_at": "2026-12-26T21:26:44.863692+00:00"
     }
   }
 }
