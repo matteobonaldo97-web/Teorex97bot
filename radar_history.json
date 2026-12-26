@@ -4194,6 +4194,85 @@
       ],
       "score": 0.666,
       "sent_at": "2026-12-26T19:11:57.709530+00:00"
+    },
+    "1237581": {
+      "master_id": 22131,
+      "styles": [
+        "Electro",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Contempo Records"
+      ],
+      "label_ids": {
+        "5242": "Contempo Records"
+      },
+      "artists": [
+        "Suicide"
+      ],
+      "score": 0.873,
+      "sent_at": "2026-12-26T19:56:19.251180+00:00"
+    },
+    "7893324": {
+      "master_id": null,
+      "styles": [
+        "Minimal",
+        "Experimental",
+        "Electronic",
+        "Rock",
+        "Pop"
+      ],
+      "labels": [
+        "Extraplatte",
+        "Golfdish Music"
+      ],
+      "label_ids": {
+        "28620": "Extraplatte",
+        "574841": "Golfdish Music"
+      },
+      "artists": [
+        "Ganslinger"
+      ],
+      "score": 0.836,
+      "sent_at": "2026-12-26T19:56:19.251180+00:00"
+    },
+    "4329664": {
+      "master_id": 146841,
+      "styles": [
+        "Progressive House",
+        "Electronic"
+      ],
+      "labels": [
+        "Not On Label"
+      ],
+      "label_ids": {
+        "1818": "Not On Label"
+      },
+      "artists": [
+        "Sound Clash Republic"
+      ],
+      "score": 0.81,
+      "sent_at": "2026-12-26T19:56:19.251180+00:00"
+    },
+    "63172": {
+      "master_id": 3084,
+      "styles": [
+        "House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Thee Blak Label"
+      ],
+      "label_ids": {
+        "4174": "Thee Blak Label"
+      },
+      "artists": [
+        "Steve Bug"
+      ],
+      "score": 0.784,
+      "sent_at": "2026-12-26T19:56:19.251180+00:00"
     }
   }
 }
