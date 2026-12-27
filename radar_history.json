@@ -4479,6 +4479,81 @@
       ],
       "score": 0.747,
       "sent_at": "2026-12-27T19:13:09.368208+00:00"
+    },
+    "366499": {
+      "master_id": 1481630,
+      "styles": [
+        "Techno",
+        "Minimal Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Switch Records Canada"
+      ],
+      "label_ids": {
+        "1868": "Switch Records Canada"
+      },
+      "artists": [
+        "Perceptrons"
+      ],
+      "score": 0.927,
+      "sent_at": "2026-12-27T19:57:32.013018+00:00"
+    },
+    "1133337": {
+      "master_id": 29203,
+      "styles": [
+        "Acid",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Blue"
+      ],
+      "label_ids": {
+        "3033": "Blue"
+      },
+      "artists": [
+        "Air Liquide"
+      ],
+      "score": 0.906,
+      "sent_at": "2026-12-27T19:57:32.013018+00:00"
+    },
+    "7048966": {
+      "master_id": 534445,
+      "styles": [
+        "Breakbeat",
+        "Electronic"
+      ],
+      "labels": [
+        "Reach Records"
+      ],
+      "label_ids": {
+        "31344": "Reach Records"
+      },
+      "artists": [
+        "The Bayou Bros"
+      ],
+      "score": 0.816,
+      "sent_at": "2026-12-27T19:57:32.013018+00:00"
+    },
+    "4153850": {
+      "master_id": 95548,
+      "styles": [
+        "Downtempo",
+        "Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Creation Records"
+      ],
+      "label_ids": {
+        "1658": "Creation Records"
+      },
+      "artists": [
+        "The Times"
+      ],
+      "score": 0.803,
+      "sent_at": "2026-12-27T19:57:32.013018+00:00"
     }
   }
 }
