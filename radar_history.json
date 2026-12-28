@@ -4909,6 +4909,85 @@
       ],
       "score": 0.774,
       "sent_at": "2026-12-28T21:08:40.014994+00:00"
+    },
+    "1427629": {
+      "master_id": 6758,
+      "styles": [
+        "Acid House",
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Trax Records"
+      ],
+      "label_ids": {
+        "267": "Trax Records"
+      },
+      "artists": [
+        "Adonis"
+      ],
+      "score": 0.887,
+      "sent_at": "2026-12-28T22:02:11.839696+00:00"
+    },
+    "940191": {
+      "master_id": 287734,
+      "styles": [
+        "House",
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "Back In The Box"
+      ],
+      "label_ids": {
+        "84982": "Back In The Box"
+      },
+      "artists": [
+        "Neal Howard",
+        "Bam Bam"
+      ],
+      "score": 0.849,
+      "sent_at": "2026-12-28T22:02:11.839696+00:00"
+    },
+    "33244611": {
+      "master_id": null,
+      "styles": [
+        "Acid House",
+        "Latin",
+        "Acid Jazz",
+        "Electronic",
+        "Latin"
+      ],
+      "labels": [
+        "Arcade Music Group"
+      ],
+      "label_ids": {
+        "266850": "Arcade Music Group"
+      },
+      "artists": [
+        "El Doctor (3)"
+      ],
+      "score": 0.805,
+      "sent_at": "2026-12-28T22:02:11.839696+00:00"
+    },
+    "1030962": {
+      "master_id": 849198,
+      "styles": [
+        "House",
+        "Acid House",
+        "Electronic"
+      ],
+      "labels": [
+        "PackUpAndDance Records"
+      ],
+      "label_ids": {
+        "85620": "PackUpAndDance Records"
+      },
+      "artists": [
+        "Andy Cato"
+      ],
+      "score": 0.792,
+      "sent_at": "2026-12-28T22:02:11.839696+00:00"
     }
   }
 }
