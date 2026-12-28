@@ -4758,6 +4758,85 @@
       ],
       "score": 0.832,
       "sent_at": "2026-12-28T19:39:15.569683+00:00"
+    },
+    "481170": {
+      "master_id": 83227,
+      "styles": [
+        "Techno",
+        "Experimental",
+        "Minimal",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "!Hype",
+        "!Hype"
+      ],
+      "label_ids": {
+        "5039": "!Hype"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.951,
+      "sent_at": "2026-12-28T20:28:03.247592+00:00"
+    },
+    "56214": {
+      "master_id": 867234,
+      "styles": [
+        "Minimal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "PV"
+      ],
+      "label_ids": {
+        "9685": "PV"
+      },
+      "artists": [
+        "Camou"
+      ],
+      "score": 0.933,
+      "sent_at": "2026-12-28T20:28:03.247592+00:00"
+    },
+    "550710": {
+      "master_id": 1626193,
+      "styles": [
+        "Minimal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "D3"
+      ],
+      "label_ids": {
+        "4254": "D3"
+      },
+      "artists": [
+        "S-Mode"
+      ],
+      "score": 0.931,
+      "sent_at": "2026-12-28T20:28:03.247592+00:00"
+    },
+    "4567005": {
+      "master_id": 639238,
+      "styles": [
+        "Tribal",
+        "Minimal Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Mystic Records"
+      ],
+      "label_ids": {
+        "8842": "Mystic Records"
+      },
+      "artists": [
+        "The Experience (3)"
+      ],
+      "score": 0.893,
+      "sent_at": "2026-12-28T20:28:03.247592+00:00"
     }
   }
 }
