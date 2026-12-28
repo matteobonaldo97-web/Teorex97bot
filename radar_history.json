@@ -4837,6 +4837,78 @@
       ],
       "score": 0.893,
       "sent_at": "2026-12-28T20:28:03.247592+00:00"
+    },
+    "1216543": {
+      "master_id": 160399,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Hangman Records"
+      ],
+      "label_ids": {
+        "5982": "Hangman Records"
+      },
+      "artists": [
+        "Delta 12"
+      ],
+      "score": 0.854,
+      "sent_at": "2026-12-28T21:08:40.014994+00:00"
+    },
+    "5344292": {
+      "master_id": 648006,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Delkom Club Control"
+      ],
+      "label_ids": {
+        "10404": "Delkom Club Control"
+      },
+      "artists": [
+        "Futur"
+      ],
+      "score": 0.85,
+      "sent_at": "2026-12-28T21:08:40.014994+00:00"
+    },
+    "4854444": {
+      "master_id": 590177,
+      "styles": [
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Axodya"
+      ],
+      "label_ids": {
+        "515": "Axodya"
+      },
+      "artists": [
+        "Various"
+      ],
+      "score": 0.824,
+      "sent_at": "2026-12-28T21:08:40.014994+00:00"
+    },
+    "1696754": {
+      "master_id": 142660,
+      "styles": [
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "909 Pervertions"
+      ],
+      "label_ids": {
+        "9657": "909 Pervertions"
+      },
+      "artists": [
+        "AYNC Project"
+      ],
+      "score": 0.774,
+      "sent_at": "2026-12-28T21:08:40.014994+00:00"
     }
   }
 }
