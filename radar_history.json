@@ -5100,6 +5100,85 @@
       ],
       "score": 0.621,
       "sent_at": "2026-12-29T21:09:15.284881+00:00"
+    },
+    "120035": {
+      "master_id": 1454477,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Macintosh"
+      ],
+      "label_ids": {
+        "6199": "Macintosh"
+      },
+      "artists": [
+        "Kenneth Graham"
+      ],
+      "score": 0.887,
+      "sent_at": "2026-12-29T22:02:03.565350+00:00"
+    },
+    "145512": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Audio.nl"
+      ],
+      "label_ids": {
+        "4747": "Audio.nl"
+      },
+      "artists": [
+        "Anders Ilar"
+      ],
+      "score": 0.874,
+      "sent_at": "2026-12-29T22:02:03.565350+00:00"
+    },
+    "248925": {
+      "master_id": 2402635,
+      "styles": [
+        "Minimal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "ThatLab Elektronics"
+      ],
+      "label_ids": {
+        "20313": "ThatLab Elektronics"
+      },
+      "artists": [
+        "Eduardo De La Calle"
+      ],
+      "score": 0.867,
+      "sent_at": "2026-12-29T22:02:03.565350+00:00"
+    },
+    "30530257": {
+      "master_id": 1553497,
+      "styles": [
+        "Tribal",
+        "Industrial",
+        "Experimental",
+        "Electronic",
+        "Rock"
+      ],
+      "labels": [
+        "Dossier",
+        "Dossier"
+      ],
+      "label_ids": {
+        "2189": "Dossier"
+      },
+      "artists": [
+        "Nox (2)"
+      ],
+      "score": 0.834,
+      "sent_at": "2026-12-29T22:02:03.565350+00:00"
     }
   }
 }
