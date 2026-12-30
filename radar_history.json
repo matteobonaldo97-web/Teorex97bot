@@ -5275,6 +5275,64 @@
       ],
       "score": 0.805,
       "sent_at": "2026-12-29T23:28:50.451379+00:00"
+    },
+    "199482": {
+      "master_id": 702383,
+      "styles": [
+        "Minimal",
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Cross Fade Enter Tainment",
+        "Cross Fade Enter Tainment"
+      ],
+      "label_ids": {
+        "4196356": "Cross Fade Enter Tainment"
+      },
+      "artists": [
+        "Unit Moebius"
+      ],
+      "score": 0.924,
+      "sent_at": "2026-12-30T20:31:48.327571+00:00"
+    },
+    "46844": {
+      "master_id": null,
+      "styles": [
+        "Techno",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Truck Musik"
+      ],
+      "label_ids": {
+        "4022": "Truck Musik"
+      },
+      "artists": [
+        "TD5"
+      ],
+      "score": 0.905,
+      "sent_at": "2026-12-30T20:31:48.327571+00:00"
+    },
+    "2217090": {
+      "master_id": 236639,
+      "styles": [
+        "Techno",
+        "Electronic"
+      ],
+      "labels": [
+        "Downwards"
+      ],
+      "label_ids": {
+        "315": "Downwards"
+      },
+      "artists": [
+        "Surgeon",
+        "Regis"
+      ],
+      "score": 0.834,
+      "sent_at": "2026-12-30T20:31:48.327571+00:00"
     }
   }
 }
