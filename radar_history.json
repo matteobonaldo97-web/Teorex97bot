@@ -5672,6 +5672,80 @@
       ],
       "score": 0.808,
       "sent_at": "2026-12-31T21:59:28.168091+00:00"
+    },
+    "425867": {
+      "master_id": 137717,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Feel The Rhythm"
+      ],
+      "label_ids": {
+        "7072": "Feel The Rhythm"
+      },
+      "artists": [
+        "Lood"
+      ],
+      "score": 0.824,
+      "sent_at": "2026-12-31T22:34:51.553383+00:00"
+    },
+    "4346004": {
+      "master_id": 51989,
+      "styles": [
+        "Abstract",
+        "Industrial",
+        "Dark Ambient",
+        "Electronic"
+      ],
+      "labels": [
+        "Dossier"
+      ],
+      "label_ids": {
+        "2189": "Dossier"
+      },
+      "artists": [
+        "Delerium"
+      ],
+      "score": 0.805,
+      "sent_at": "2026-12-31T22:34:51.553383+00:00"
+    },
+    "19405": {
+      "master_id": 398640,
+      "styles": [
+        "Deep House",
+        "Electronic"
+      ],
+      "labels": [
+        "Not On Label"
+      ],
+      "label_ids": {
+        "1818": "Not On Label"
+      },
+      "artists": [
+        "Roy Davis Jr."
+      ],
+      "score": 0.782,
+      "sent_at": "2026-12-31T22:34:51.553383+00:00"
+    },
+    "1347690": {
+      "master_id": 38200,
+      "styles": [
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "MB Selektions"
+      ],
+      "label_ids": {
+        "22720": "MB Selektions"
+      },
+      "artists": [
+        "Redhead"
+      ],
+      "score": 0.75,
+      "sent_at": "2026-12-31T22:34:51.553383+00:00"
     }
   }
 }
