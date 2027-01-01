@@ -5841,6 +5841,66 @@
       ],
       "score": 0.735,
       "sent_at": "2027-01-01T01:55:33.658542+00:00"
+    },
+    "233771": {
+      "master_id": 191982,
+      "styles": [
+        "Techno",
+        "Electro",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Roughmix"
+      ],
+      "label_ids": {
+        "3509": "Roughmix"
+      },
+      "artists": [
+        "The Technocrats"
+      ],
+      "score": 0.907,
+      "sent_at": "2027-01-01T21:58:20.867478+00:00"
+    },
+    "9324481": {
+      "master_id": 1194818,
+      "styles": [
+        "Minimal",
+        "New Wave",
+        "Electronic"
+      ],
+      "labels": [
+        "Comotion Musique"
+      ],
+      "label_ids": {
+        "73724": "Comotion Musique"
+      },
+      "artists": [
+        "Debbie Delay"
+      ],
+      "score": 0.855,
+      "sent_at": "2027-01-01T21:58:20.867478+00:00"
+    },
+    "2151118": {
+      "master_id": 32128,
+      "styles": [
+        "Modern Classical",
+        "Minimal",
+        "Electronic"
+      ],
+      "labels": [
+        "Grabaciones Accidentales",
+        "Les Disques Du Crépuscule"
+      ],
+      "label_ids": {
+        "52362": "Grabaciones Accidentales",
+        "4718": "Les Disques Du Crépuscule"
+      },
+      "artists": [
+        "Wim Mertens"
+      ],
+      "score": 0.825,
+      "sent_at": "2027-01-01T21:58:20.867478+00:00"
     }
   }
 }
