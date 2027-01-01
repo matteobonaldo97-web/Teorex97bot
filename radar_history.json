@@ -5746,6 +5746,80 @@
       ],
       "score": 0.75,
       "sent_at": "2026-12-31T22:34:51.553383+00:00"
+    },
+    "22256983": {
+      "master_id": 10184,
+      "styles": [
+        "Acid House",
+        "Acid",
+        "Electronic"
+      ],
+      "labels": [
+        "Stickman Records"
+      ],
+      "label_ids": {
+        "96": "Stickman Records"
+      },
+      "artists": [
+        "The Stickmen"
+      ],
+      "score": 0.802,
+      "sent_at": "2027-01-01T00:40:29.533510+00:00"
+    },
+    "82778": {
+      "master_id": 314103,
+      "styles": [
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Distance"
+      ],
+      "label_ids": {
+        "57": "Distance"
+      },
+      "artists": [
+        "The Kick Affiliates"
+      ],
+      "score": 0.716,
+      "sent_at": "2027-01-01T00:40:29.533510+00:00"
+    },
+    "164041": {
+      "master_id": 76828,
+      "styles": [
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Independance Records"
+      ],
+      "label_ids": {
+        "5972": "Independance Records"
+      },
+      "artists": [
+        "Who Da Funk"
+      ],
+      "score": 0.699,
+      "sent_at": "2027-01-01T00:40:29.533510+00:00"
+    },
+    "74108": {
+      "master_id": 349019,
+      "styles": [
+        "House",
+        "Electronic"
+      ],
+      "labels": [
+        "Lupeca"
+      ],
+      "label_ids": {
+        "5394": "Lupeca"
+      },
+      "artists": [
+        "Spaceboys",
+        "Laj & Quakerman"
+      ],
+      "score": 0.698,
+      "sent_at": "2027-01-01T00:40:29.533510+00:00"
     }
   }
 }
